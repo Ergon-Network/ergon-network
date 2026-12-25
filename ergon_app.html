@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ergon Network</title>
+  <style>
+    :root {
+      --bg: #07070c; --card: rgba(16, 16, 22, 0.85); --accent: #ff8c00; --accent2: #ffb347;
+      --text: #f0f0f5; --muted: #999; --border: rgba(255, 140, 0, 0.18); --glow: 0 0 18px rgba(255, 140, 0, 0.3);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 70% 50% at 15% 30%, rgba(255,140,0,0.09), transparent), radial-gradient(ellipse 50% 40% at 85% 75%, rgba(255,90,0,0.07), transparent); animation: pulse 14s ease-in-out infinite alternate; pointer-events: none; z-index: -1; }
+    @keyframes pulse { 0% { opacity: 0.5; } 100% { opacity: 1; } }
+    body::after { content: ''; position: fixed; inset: 0; background-image: radial-gradient(circle, rgba(255,140,0,0.1) 1px, transparent 1px); background-size: 36px 36px; animation: drift 24s linear infinite; opacity: 0.22; pointer-events: none; z-index: -1; }
+    @keyframes drift { to { background-position: 36px 36px; } }
+    nav { width: 230px; background: rgba(8,8,12,0.92); backdrop-filter: blur(14px); padding: 1.1rem 0.7rem; border-right: 1px solid var(--border); position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    nav h1 { font-size: 1.45rem; margin: 0 0 0.3rem; color: var(--accent); padding-left: 0.4rem; text-shadow: 0 0 14px rgba(255,140,0,0.55); }
+    .web4-badge { font-size: 0.65rem; color: var(--accent2); padding-left: 0.4rem; margin-bottom: 1rem; opacity: 0.85; }
+    nav a { display: block; padding: 0.58rem 0.8rem; color: var(--text); text-decoration: none; border-radius: 10px; margin-bottom: 0.15rem; font-size: 0.88rem; transition: all 0.2s; }
+    nav a:hover, nav a.active { background: rgba(255,140,0,0.14); box-shadow: var(--glow); color: var(--accent2); }
+    main { flex: 1; padding: 1.3rem 1.5rem; max-width: 780px; margin: 0 auto; }
+    .post, .listing, .wallet-card, .ai-card, .game-card, .nft-card { background: var(--card); backdrop-filter: blur(12px); border-radius: 18px; padding: 1.05rem; margin-bottom: 1.1rem; border: 1px solid var(--border); box-shadow: 0 8px 28px rgba(0,0,0,0.4); }
+    .post-header { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.7rem; }
+    .avatar-small { width: 40px; height: 40px; border-radius: 50%; background: #2a2a36; }
+    .media { width: 100%; height: 260px; background: linear-gradient(160deg, #141420, #0a0a10); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--muted); margin-bottom: 0.7rem; position: relative; text-align: center; border: 1px solid rgba(255,140,0,0.1); }
+    .badge { background: rgba(255,140,0,0.16); color: var(--accent); font-size: 0.65rem; padding: 0.16rem 0.45rem; border-radius: 999px; border: 1px solid rgba(255,140,0,0.35); }
+    button.primary { background: linear-gradient(135deg, var(--accent), #ff6a00); color: #000; border: none; padding: 0.5rem 1rem; border-radius: 999px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(255,140,0,0.35); }
+    button.secondary { background: rgba(28,28,38,0.85); color: var(--text); border: 1px solid #444; padding: 0.42rem 0.85rem; border-radius: 999px; cursor: pointer; }
+    .pay-logos { display: flex; gap: 0.5rem; margin: 0.5rem 0; flex-wrap: wrap; }
+    .pay-logos span { background: #111; border: 1px solid #333; border-radius: 6px; padding: 0.22rem 0.45rem; font-size: 0.68rem; font-weight: 700; }
+    .visa { color: #1a1f71; background: #fff !important; } .mc { color: #eb001b; background: #fff !important; } .paypal { color: #003087; background: #fff !important; }
+    .ai-bubble { background: rgba(255,140,0,0.1); border-left: 3px solid var(--accent); padding: 0.55rem 0.75rem; border-radius: 8px; margin: 0.45rem 0; font-size: 0.88rem; }
+    .wallet-balance { font-size: 1.7rem; color: var(--accent2); font-weight: 700; }
+    .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .bid { font-size: 1.1rem; color: var(--accent2); }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>Ergon</h1>
+    <div class="web4-badge">Real-world utility · Fee-funded · User-controlled</div>
+    <a href="#" class="active" onclick="show('feed')">Feed</a>
+    <a href="#" onclick="show('reels')">Reels</a>
+    <a href="#" onclick="show('market')">Marketplace</a>
+    <a href="#" onclick="show('nft')">NFT Auction</a>
+    <a href="#" onclick="show('games')">Games</a>
+    <a href="#" onclick="show('live')">Live</a>
+    <a href="#" onclick="show('messages')">Messages</a>
+    <a href="#" onclick="show('dating')">Dating</a>
+    <a href="#" onclick="show('groups')">Groups</a>
+    <a href="#" onclick="show('trade')">Trade / Invest</a>
+    <a href="#" onclick="show('wallet')">Wallet</a>
+    <a href="#" onclick="show('bank')">Ergo Bank</a>
+    <a href="#" onclick="show('ai')">Ergon AI</a>
+    <a href="#" onclick="show('insurance')">Insurance</a>
+    <a href="#" onclick="show('agent')">AI Agent</a>
+    <a href="#" onclick="show('discover')">Discover</a>
+    <a href="#" onclick="show('create')">Create</a>
+    <a href="#" onclick="show('profile')">Profile</a>
+  </nav>
+
+  <main>
+    <div id="feed">
+      <div class="post">
+        <div class="badge">Vision</div>
+        <p style="font-size:0.88rem;margin:0.4rem 0">Ergon focuses on real-world utility on Ergo: marketplace for actual goods, payments, insurance concepts, education, and games. Pseudonymous by default. Optional verification for higher trust. Fees and limits raise the cost of bots. AI assists users but does not act freely. NFTs preferred when tied to something real or clearly useful.</p>
+      </div>
+      <div class="post">
+        <div class="post-header"><div class="avatar-small"></div><div><strong>alex.ergo</strong> <span class="badge">Verified</span></div></div>
+        <div class="media">Post</div>
+        <p>New listing + NFT drop. Pay with ERG, Visa, or PayPal.</p>
+        <button class="secondary" onclick="show('ai')">Ask AI</button>
+        <button class="secondary" onclick="show('nft')">View Auction</button>
+      </div>
+    </div>
+
+    <div id="reels" style="display:none"><h2>Reels</h2><div class="post"><div class="media" style="height:380px">Reel</div><button class="primary">Tip</button></div></div>
+
+    <div id="market" style="display:none">
+      <h2>Marketplace</h2>
+      <div class="listing post">
+        <strong>Handmade wallet</strong> <span class="badge">Escrow</span>
+        <div class="media">Item</div>
+        <div class="bid">1.2 ERG</div>
+        <div class="pay-logos"><span>ERG</span><span class="visa">VISA</span><span class="mc">MC</span><span class="paypal">PayPal</span></div>
+        <button class="primary">Buy</button>
+        <button class="secondary" onclick="show('wallet')">Wallet</button>
+      </div>
+    </div>
+
+    <!-- NFT Auction -->
+    <div id="nft" style="display:none">
+      <h2>NFT Auction</h2>
+      <div class="nft-card">
+        <div class="badge">Live Auction · Ends in 4h 12m</div>
+        <div class="media" style="height:280px">Ergon Genesis #042<br>Unique artwork</div>
+        <div class="post-header"><div class="avatar-small"></div><div><strong>sigma.art</strong> · Creator</div></div>
+        <div class="bid">Current bid: 8.5 ERG</div>
+        <p style="color:var(--muted);font-size:0.85rem">12 bids · Reserve met · Royalty 5% to creator</p>
+        <div class="pay-logos"><span>ERG</span><span class="visa">VISA</span><span class="mc">Mastercard</span></div>
+        <button class="primary" onclick="alert('Bid placed (ErgoScript auction box)')">Place Bid</button>
+        <button class="secondary">Bid History</button>
+        <button class="secondary" onclick="show('ai')">AI Value Check</button>
+      </div>
+      <div class="nft-card">
+        <div class="media" style="height:180px">Upcoming drop</div>
+        <strong>Ergon Avatars Series</strong>
+        <button class="secondary">Set Reminder</button>
+      </div>
+      <button class="primary">Create NFT Auction</button>
+    </div>
+
+    <!-- Games -->
+    <div id="games" style="display:none">
+      <h2>Games</h2>
+      <div class="game-grid">
+        <div class="game-card">
+          <div class="media" style="height:140px">Dice</div>
+          <strong>Ergo Dice</strong>
+          <p style="font-size:0.8rem;color:var(--muted)">Provably fair · Bet ERG</p>
+          <button class="primary">Play</button>
+        </div>
+        <div class="game-card">
+          <div class="media" style="height:140px">Cards</div>
+          <strong>Sigma Poker</strong>
+          <p style="font-size:0.8rem;color:var(--muted)">Heads-up · Escrow pot</p>
+          <button class="primary">Join Table</button>
+        </div>
+        <div class="game-card">
+          <div class="media" style="height:140px">Predict</div>
+          <strong>Prediction Market</strong>
+          <p style="font-size:0.8rem;color:var(--muted)">On-chain outcomes</p>
+          <button class="secondary">View Markets</button>
+        </div>
+        <div class="game-card">
+          <div class="media" style="height:140px">NFT Battle</div>
+          <strong>Avatar Arena</strong>
+          <p style="font-size:0.8rem;color:var(--muted)">Use your NFTs</p>
+          <button class="secondary">Enter</button>
+        </div>
+      </div>
+      <div class="post" style="margin-top:1rem">
+        <strong>Daily Challenge</strong>
+        <p>Win a share of the tip pool. <span class="badge">0.4 ERG prize</span></p>
+        <button class="primary" onclick="show('ai')">AI Strategy Tip</button>
+      </div>
+    </div>
+
+    <div id="live" style="display:none"><h2>Live</h2><div class="post"><div class="media">LIVE · 342</div><button class="primary">Join</button></div></div>
+    <div id="messages" style="display:none"><h2>Messages</h2><div class="post"><button class="secondary" onclick="show('ai')">AI Assist</button><div class="ai-bubble">Chat placeholder</div></div></div>
+    <div id="dating" style="display:none">
+      <h2>Dating</h2>
+      <div class="tabs">
+        <button class="active">Discover</button>
+        <button>Matches</button>
+        <button>Filters</button>
+      </div>
+      <div class="post">
+        <div class="post-header">
+          <div class="avatar-small"></div>
+          <div>
+            <strong>luna.ergo</strong> · 28 <span class="badge">Verified</span><br>
+            <span style="color:var(--muted);font-size:0.75rem">London · 3 km · Builder · Hiking · Music</span>
+          </div>
+        </div>
+        <div class="media">Photo 1 / 4 · Swipe</div>
+        <p>Self-custody, long walks, live music. Open to video call or coffee.</p>
+        <div class="actions">
+          <button class="secondary">✕ Pass</button>
+          <button class="primary">♥ Like</button>
+          <button class="secondary">★ Super</button>
+          <button class="secondary" onclick="show('messages')">Message</button>
+          <button class="secondary">Video Call</button>
+        </div>
+        <div style="margin-top:0.6rem;font-size:0.8rem;color:var(--muted)">
+          Linked: Ergo · Ethereum · Instagram · Optional Facebook
+        </div>
+      </div>
+      <div class="post">
+        <div class="post-header">
+          <div class="avatar-small"></div>
+          <div><strong>kai.sigma</strong> · 34<br><span style="color:var(--muted);font-size:0.75rem">Remote · Miner · Concerts</span></div>
+        </div>
+        <div class="media">Photo</div>
+        <div class="actions">
+          <button class="secondary">✕</button>
+          <button class="primary">♥ Like</button>
+          <button class="secondary">Video</button>
+        </div>
+      </div>
+      <div class="post">
+        <strong>More options</strong>
+        <p style="font-size:0.85rem">Age range, distance, interests, height, education, lifestyle, deal-breakers, verified only, video-first, intent (casual / serious / friends).</p>
+        <button class="secondary">Edit Filters</button>
+        <button class="secondary">Boost Profile</button>
+        <button class="primary">Create / Edit Profile</button>
+      </div>
+      <div class="post">
+        <strong>Cross-platform & chain links</strong>
+        <div class="pay-logos">
+          <span>Ergo</span><span>Bitcoin</span><span>Ethereum</span><span>Solana</span><span>Cardano</span>
+          <span>Facebook</span><span>TikTok</span><span>Instagram</span><span>X</span><span>YouTube</span>
+        </div>
+        <p style="font-size:0.8rem;color:var(--muted)">Optionally link or display profiles from other chains and social platforms. All-in-one.</p>
+        <button class="secondary">Link Accounts</button>
+        <button class="secondary" onclick="show('discover')">All Platforms</button>
+      </div>
+    </div>
+    <div id="groups" style="display:none"><h2>Groups</h2><div class="post"><strong>Ergo Builders</strong><button class="primary">Join</button></div></div>
+
+    <!-- Ergo Trader / Invest (Web4 expanded) -->
+    <div id="trade" style="display:none">
+      <h2>Ergo Trader</h2>
+      <div class="wallet-card">
+        <div class="badge">Web4 Open Source · Crypto · Forex · Stocks · Commodities · Indices</div>
+        <p style="margin:0.4rem 0 0.6rem;color:var(--muted)">Trade or invest across asset classes. Fees support ongoing development and infrastructure.</p>
+        <div style="display:flex;gap:0.4rem;margin-bottom:0.8rem;flex-wrap:wrap">
+          <button class="secondary" style="border-color:var(--accent)">All</button>
+          <button class="secondary">Crypto</button>
+          <button class="secondary">Forex</button>
+          <button class="secondary">Stocks</button>
+          <button class="secondary">Commodities</button>
+          <button class="secondary">Indices</button>
+        </div>
+
+        <!-- Crypto -->
+        <div class="post" style="margin:0 0 0.6rem;padding:0.75rem">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><strong>ERG / USDT</strong><br><span style="color:var(--muted);font-size:0.78rem">Ergo</span></div>
+            <div style="text-align:right"><span style="color:#4caf50">+2.4%</span><br><strong>1.46</strong></div>
+          </div>
+          <div class="media" style="height:90px;margin:0.5rem 0">Chart</div>
+          <div style="display:flex;gap:0.4rem"><button class="primary" style="flex:1">Buy</button><button class="secondary" style="flex:1;border-color:#e53935;color:#e53935">Sell</button></div>
+        </div>
+        <div class="post" style="margin:0 0 0.6rem;padding:0.75rem">
+          <div style="display:flex;justify-content:space-between"><div><strong>BTC / USDT</strong><br><span style="font-size:0.78rem;color:var(--muted)">Bitcoin</span></div><div style="text-align:right"><span style="color:#4caf50">+1.1%</span><br><strong>97,420</strong></div></div>
+          <button class="secondary" style="margin-top:0.4rem;width:100%">Trade</button>
+        </div>
+        <div class="post" style="margin:0 0 0.6rem;padding:0.75rem">
+          <div style="display:flex;justify-content:space-between"><div><strong>ETH / USDT</strong><br><span style="font-size:0.78rem;color:var(--muted)">Ethereum</span></div><div style="text-align:right"><span style="color:#e53935">-0.6%</span><br><strong>3,412</strong></div></div>
+          <button class="secondary" style="margin-top:0.4rem;width:100%">Trade</button>
+        </div>
+
+        <!-- Forex -->
+        <div class="post" style="margin:0 0 0.6rem;padding:0.75rem">
+          <div style="display:flex;justify-content:space-between"><div><strong>EUR / USD</strong><br><span style="font-size:0.78rem;color:var(--muted)">Forex</span></div><div style="text-align:right"><span style="color:#e53935">-0.12%</span><br><strong>1.0842</strong></div></div>
+          <button class="secondary" style="margin-top:0.4rem;width:100%">Trade</button>
+        </div>
+        <div class="post" style="margin:0 0 0.6rem;padding:0.75rem">
+          <div style="display:flex;justify-content:space-between"><div><strong>GBP / USD</strong><br><span style="font-size:0.78rem;color:var(--muted)">Forex</span></div><div style="text-align:right"><span style="color:#4caf50">+0.18%</span><br><strong>1.2710</strong></div></div>
+          <button class="secondary" style="margin-top:0.4rem;width:100%">Trade</button>
+        </div>
+
+        <!-- Stocks -->
+        <div class="post" style="margin:0 0 0.6rem;padding:0.75rem">
+          <div style="display:flex;justify-content:space-between"><div><strong>AAPL</strong><br><span style="font-size:0.78rem;color:var(--muted)">Apple</span></div><div style="text-align:right"><span style="color:#4caf50">+0.8%</span><br><strong>228.40</strong></div></div>
+          <button class="secondary" style="margin-top:0.4rem;width:100%">Invest</button>
+        </div>
+        <div class="post" style="margin:0 0 0.6rem;padding:0.75rem">
+          <div style="display:flex;justify-content:space-between"><div><strong>TSLA</strong><br><span style="font-size:0.78rem;color:var(--muted)">Tesla</span></div><div style="text-align:right"><span style="color:#e53935">-1.4%</span><br><strong>412.60</strong></div></div>
+          <button class="secondary" style="margin-top:0.4rem;width:100%">Invest</button>
+        </div>
+        <div class="post" style="margin:0 0 0.6rem;padding:0.75rem">
+          <div style="display:flex;justify-content:space-between"><div><strong>NVDA</strong><br><span style="font-size:0.78rem;color:var(--muted)">NVIDIA</span></div><div style="text-align:right"><span style="color:#4caf50">+2.1%</span><br><strong>138.90</strong></div></div>
+          <button class="secondary" style="margin-top:0.4rem;width:100%">Invest</button>
+        </div>
+
+        <!-- Commodities & Indices -->
+        <div class="post" style="margin:0 0 0.6rem;padding:0.75rem">
+          <div style="display:flex;justify-content:space-between"><div><strong>Gold (XAU)</strong><br><span style="font-size:0.78rem;color:var(--muted)">Commodity</span></div><div style="text-align:right"><span style="color:#4caf50">+0.4%</span><br><strong>2,648</strong></div></div>
+          <button class="secondary" style="margin-top:0.4rem;width:100%">Trade</button>
+        </div>
+        <div class="post" style="margin:0 0 0.6rem;padding:0.75rem">
+          <div style="display:flex;justify-content:space-between"><div><strong>S&P 500</strong><br><span style="font-size:0.78rem;color:var(--muted)">Index</span></div><div style="text-align:right"><span style="color:#4caf50">+0.35%</span><br><strong>6,042</strong></div></div>
+          <button class="secondary" style="margin-top:0.4rem;width:100%">Invest</button>
+        </div>
+
+        <div class="pay-logos" style="margin-top:0.8rem">
+          <span>ERG</span><span class="visa">VISA</span><span class="mc">Mastercard</span><span class="paypal">PayPal</span>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:0.4rem">Open source. Community can propose new markets. Trading fees feed the development pool.</p>
+        <button class="secondary" onclick="show('wallet')">Fund from Wallet</button>
+        <button class="secondary" onclick="show('ai')">AI Ideas</button>
+        <button class="secondary" onclick="alert('Open source: contracts + frontend can be forked and extended')">Contribute</button>
+      </div>
+    </div>
+
+    <div id="wallet" style="display:none">
+      <h2>Ergo Mobile Wallet</h2>
+      <div class="wallet-card">
+        <div class="wallet-balance">12.45 ERG</div>
+        <div class="pay-logos"><span>ERG</span><span class="visa">VISA</span><span class="mc">Mastercard</span><span class="paypal">PayPal</span></div>
+        <button class="primary">Send</button>
+        <button class="secondary">Receive</button>
+        <button class="secondary" onclick="show('bank')">To Bank</button>
+        <button class="secondary" onclick="show('nft')">Buy NFT</button>
+      </div>
+    </div>
+
+    <div id="bank" style="display:none">
+      <h2>Ergo Bank</h2>
+      <div class="wallet-card">
+        <div class="badge">Savings + Card Spending</div>
+        <div class="wallet-balance" style="font-size:1.4rem">8.2 ERG</div>
+        <div class="pay-logos"><span class="visa">VISA Debit</span><span class="mc">Mastercard</span><span class="paypal">PayPal</span></div>
+        <button class="primary">Open Account</button>
+        <button class="secondary">Link Card</button>
+        <div class="ai-bubble">Ergon AI: Move 2 ERG to checking for upcoming NFT bid?</div>
+      </div>
+    </div>
+
+    <!-- Ergo Insurance (expanded) -->
+    <div id="insurance" style="display:none">
+      <h2>Ergo Insurance</h2>
+      <div class="wallet-card">
+        <div class="badge">Parametric · On-chain settlement · Real-world cover</div>
+        <p style="color:var(--muted);margin:0.4rem 0 0.8rem">Premiums and approved payouts can use Ergo contracts. Protocol fee supports the platform.</p>
+
+        <div class="post" style="margin:0 0 0.7rem;padding:0.85rem">
+          <strong>Home Insurance</strong>
+          <p style="font-size:0.85rem;margin:0.3rem 0">Property, theft, liability, natural events.<br>
+          <span class="badge">Active</span> #H-1842 · 12 months</p>
+          <div class="bid" style="font-size:1rem">0.8 ERG / year</div>
+          <button class="primary">View Policy</button>
+          <button class="secondary">File Claim</button>
+          <button class="secondary">Renew</button>
+        </div>
+
+        <div class="post" style="margin:0 0 0.7rem;padding:0.85rem">
+          <strong>Travel Insurance</strong>
+          <p style="font-size:0.85rem;margin:0.3rem 0">Cancellation, medical, delays, baggage.<br>
+          <span class="badge">Quote</span></p>
+          <div class="bid" style="font-size:1rem">From 0.15 ERG</div>
+          <button class="primary">Get Quote</button>
+          <button class="secondary">Buy Cover</button>
+        </div>
+
+        <div class="post" style="margin:0 0 0.7rem;padding:0.85rem">
+          <strong>Device / Gadget</strong>
+          <p style="font-size:0.85rem;margin:0.3rem 0">Phone, laptop, camera — theft & damage.</p>
+          <div class="bid" style="font-size:1rem">From 0.05 ERG / month</div>
+          <button class="secondary">Quote</button>
+        </div>
+
+        <div class="post" style="margin:0 0 0.7rem;padding:0.85rem">
+          <strong>Health Top-up</strong>
+          <p style="font-size:0.85rem;margin:0.3rem 0">Supplementary cover (where available).</p>
+          <button class="secondary">Check Availability</button>
+        </div>
+
+        <!-- Claim flow -->
+        <div class="post" style="margin:0 0 0.7rem;padding:0.85rem">
+          <strong>File a Claim</strong>
+          <p style="font-size:0.82rem;color:var(--muted);margin:0.3rem 0">1. Select policy<br>2. Describe event + evidence hash<br>3. Submit → oracle or reviewer<br>4. Approved payout sent on-chain</p>
+          <button class="primary">Start Claim</button>
+          <button class="secondary">Track Claim</button>
+          <div class="ai-bubble" style="margin-top:0.5rem">Ergon AI: Home claim #C-992 is awaiting evidence hash.</div>
+        </div>
+
+        <div class="post" style="margin:0;padding:0.85rem">
+          <strong>Payments & fees</strong>
+          <div class="pay-logos">
+            <span>ERG</span><span class="visa">VISA</span><span class="mc">Mastercard</span><span class="paypal">PayPal</span>
+          </div>
+          <p style="font-size:0.78rem;color:var(--muted)">Small protocol fee on premium and payout goes to the Ergon fee pool.</p>
+          <button class="secondary" onclick="show('ai')">Ask AI</button>
+          <button class="secondary" onclick="show('agent')">Agent reminders</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ergon AI Agent (further expanded) -->
+    <div id="agent" style="display:none">
+      <h2>Ergon AI Agent</h2>
+      <div class="ai-card">
+        <div class="badge">Pseudonymous · Optional verification · Anti-bot limits</div>
+        <p>Agent proposes. Contracts enforce limits. You approve or reject.</p>
+
+        <div class="post" style="margin:0.6rem 0;padding:0.8rem">
+          <strong>Pending proposals</strong>
+          <div class="ai-bubble">Listing: Handmade item → 1.15 ERG (1% fee) · via Amazon Ergo</div>
+          <div style="display:flex;gap:0.4rem;margin-top:0.3rem">
+            <button class="primary">Approve</button>
+            <button class="secondary">Edit price</button>
+            <button class="secondary">Reject</button>
+          </div>
+          <div class="ai-bubble">Tip: 0.4 ERG to creator + 0.04 to fee pool · via Amazon Ergo</div>
+          <div style="display:flex;gap:0.4rem;margin-top:0.3rem">
+            <button class="primary">Confirm</button>
+            <button class="secondary">Change amount</button>
+          </div>
+          <div class="ai-bubble">Trade idea: Buy 1.8 ERG (within 5% wallet limit) · via Amazon Ergo</div>
+          <button class="secondary" onclick="show('trade')">Review in Trader</button>
+          <div class="ai-bubble">Insurance: Travel policy quote ready for your dates · via Amazon Ergo</div>
+          <button class="secondary" onclick="show('insurance')">View Quote</button>
+        </div>
+
+        <div class="post" style="margin:0.6rem 0;padding:0.8rem">
+          <strong>Portfolio-style summary</strong>
+          <p style="font-size:0.85rem;margin:0.3rem 0">
+            Wallet: 12.45 ERG<br>
+            Open listings: 2<br>
+            Active insurance: Home<br>
+            Pending agent actions: 3
+          </p>
+          <button class="secondary" onclick="show('wallet')">Wallet</button>
+          <button class="secondary" onclick="show('insurance')">Insurance</button>
+        </div>
+
+        <div class="post" style="margin:0.6rem 0;padding:0.8rem">
+          <strong>More agent actions</strong>
+          <button class="secondary">Auto-relist under floor</button>
+          <button class="secondary">Suggest group post</button>
+          <button class="secondary">Route payment</button>
+          <button class="secondary">Renewal reminder</button>
+        </div>
+
+        <div class="post" style="margin:0.6rem 0;padding:0.8rem">
+          <strong>Current limits</strong>
+          <p style="font-size:0.85rem;margin:0.3rem 0">Daily agent actions: 8.2 / 10 ERG remaining<br>Max single action: 2 ERG<br>Allowed: tips, listings, small trades, reminders</p>
+          <button class="secondary">Adjust limits</button>
+          <button class="secondary">Pause agent</button>
+          <button class="secondary" style="border-color:#e53935;color:#e53935">Revoke access</button>
+        </div>
+
+        <div class="post" style="margin:0.6rem 0;padding:0.8rem">
+          <strong>Recent agent activity</strong>
+          <p style="font-size:0.8rem;color:var(--muted)">Tip 0.2 ERG · fee 0.02 · 2h ago<br>Listing created · 1% fee · 5h ago<br>Insurance quote viewed · 1d ago</p>
+        </div>
+
+        <p style="font-size:0.78rem;color:var(--muted)">Proposals can come from Amazon Ergo (or another model). Every action is still limited by ErgoScript. Agent key can be revoked at any time. Fees always route to the pool.</p>
+        <button class="secondary" onclick="show('ai')">Open full AI chat</button>
+      </div>
+    </div>
+
+    <!-- Ergon AI (with Amazon Ergo option) -->
+    <div id="ai" style="display:none">
+      <h2>Ergon AI</h2>
+      <div class="ai-card">
+        <div class="badge">Powered by external models · Constrained by ErgoScript</div>
+        <p>Choose a model backend. Actions still require on-chain approval and respect limits.</p>
+        <div style="margin:0.6rem 0">
+          <button class="secondary" style="border-color:var(--accent)">Amazon Ergo</button>
+          <button class="secondary">Other LLM</button>
+          <button class="secondary">Local / Self-hosted</button>
+        </div>
+        <div class="ai-bubble">You: Is this NFT auction safe?</div>
+        <div class="ai-bubble">Ergon AI (via Amazon Ergo): Auction uses a standard ErgoScript box. Creator royalty is enforced. Current bid is above reserve. No admin key can cancel. Recommend bidding only what you can afford.</div>
+        <div class="ai-bubble">You: Suggest a listing price</div>
+        <div class="ai-bubble">Ergon AI: Based on similar items, 1.1–1.3 ERG looks reasonable. 1% fee would go to the pool.</div>
+        <div style="margin:0.6rem 0">
+          <button class="secondary" onclick="alert('Routes to Amazon Ergo or selected model')">Audit Contract</button>
+          <button class="secondary">NFT Scan</button>
+          <button class="secondary">Game Odds</button>
+          <button class="secondary">Payment Route</button>
+        </div>
+        <div class="chat-input" style="display:flex;gap:0.5rem">
+          <input id="aiInput" placeholder="Ask Ergon AI..." style="flex:1;background:#111;border:1px solid #333;color:white;padding:0.5rem;border-radius:999px">
+          <button class="primary" onclick="askAI()">Ask</button>
+        </div>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:0.5rem">Amazon Ergo is an external open-weights model (API). It proposes; Ergo contracts decide what is allowed.</p>
+      </div>
+    </div>
+
+    <!-- Discover: Games, News, Cross-chain -->
+    <div id="discover" style="display:none">
+      <h2>Discover</h2>
+      <div class="post">
+        <div class="badge">Developer Portal</div>
+        <p>Add games, news feeds, or bridges. Submit a contract + metadata; community or fee-pool can feature it.</p>
+        <button class="primary" onclick="alert('Submit game: ErgoScript + frontend URL + description')">Add Game</button>
+        <button class="secondary" onclick="alert('Submit news source or on-chain announcement')">Add News</button>
+        <button class="secondary" onclick="alert('Register bridge / other-chain link')">Add Chain Link</button>
+      </div>
+
+      <h3>Games <small style="color:var(--muted)">(extensible)</small></h3>
+      <div class="game-grid">
+        <div class="game-card"><div class="media" style="height:100px">Dice</div><strong>Ergo Dice</strong><button class="primary">Play</button></div>
+        <div class="game-card"><div class="media" style="height:100px">Poker</div><strong>Sigma Poker</strong><button class="primary">Join</button></div>
+        <div class="game-card"><div class="media" style="height:100px">New</div><strong>Community Game</strong><p style="font-size:0.75rem">Added by dev</p><button class="secondary">Play</button></div>
+        <div class="game-card"><div class="media" style="height:100px">+</div><strong>Submit Yours</strong><button class="secondary" onclick="alert('Developer flow: upload script hash + UI')">Add</button></div>
+      </div>
+
+      <h3 style="margin-top:1.2rem">News</h3>
+      <div class="post">
+        <strong>Ergon Testnet Update</strong>
+        <p style="font-size:0.85rem;color:var(--muted)">Fee pool withdrawals live · 2h ago · <span class="badge">On-chain</span></p>
+      </div>
+      <div class="post">
+        <strong>External: Ergo ecosystem roundup</strong>
+        <p style="font-size:0.85rem;color:var(--muted)">Linked from community feed · Developer-submitted</p>
+        <button class="secondary">Read</button>
+      </div>
+      <button class="secondary">Submit News Item</button>
+
+      <h3 style="margin-top:1.2rem">Other Chains & Platforms</h3>
+      <div class="post">
+        <div class="pay-logos">
+          <span>Ergo</span><span>Bitcoin</span><span>Ethereum</span><span>Cardano</span><span>Solana</span>
+          <span>Polygon</span><span>Avalanche</span><span>Cosmos</span>
+        </div>
+        <div class="pay-logos">
+          <span>Facebook</span><span>TikTok</span><span>Instagram</span><span>X / Twitter</span><span>YouTube</span><span>Discord</span>
+        </div>
+        <p style="font-size:0.85rem">Bridges, wrapped assets, external social logins, and platform links. Developers and users can register verified endpoints. All-in-one layer on Ergon.</p>
+        <button class="primary">Bridge Assets</button>
+        <button class="secondary">Add Platform Link</button>
+        <button class="secondary" onclick="show('dating')">Dating Cross-links</button>
+        <div class="ai-bubble">Ergon AI: Verify every external contract and social link. Rosen Bridge and community-listed routes appear here.</div>
+      </div>
+    </div>
+
+    <div id="create" style="display:none">
+      <h2>Create</h2>
+      <div class="post">
+        <button class="primary">Post</button>
+        <button class="secondary" onclick="show('nft')">Mint & Auction NFT</button>
+        <button class="secondary" onclick="show('games')">Create Game</button>
+        <button class="secondary" onclick="show('ai')">AI Assist</button>
+      </div>
+    </div>
+
+    <div id="profile" style="display:none">
+      <h2>Profile</h2>
+      <div class="post">
+        <button class="secondary" onclick="show('wallet')">Wallet</button>
+        <button class="secondary" onclick="show('bank')">Bank</button>
+        <button class="secondary" onclick="show('nft')">My NFTs</button>
+        <button class="secondary" onclick="show('ai')">AI</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function show(view) {
+      document.querySelectorAll('main > div').forEach(d => d.style.display = 'none');
+      const el = document.getElementById(view);
+      if (el) el.style.display = 'block';
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      if (event && event.target.tagName === 'A') event.target.classList.add('active');
+    }
+    function askAI() {
+      const input = document.getElementById('aiInput');
+      if (!input || !input.value.trim()) return;
+      const card = document.querySelector('#ai .ai-card');
+      const q = document.createElement('div'); q.className = 'ai-bubble'; q.textContent = 'You: ' + input.value;
+      const a = document.createElement('div'); a.className = 'ai-bubble'; a.textContent = 'Ergon AI: On mainnet this can route to a local model or opted-in node for contract checks, payment routes, NFT scans, and game odds.';
+      card.insertBefore(a, card.querySelector('.chat-input'));
+      card.insertBefore(q, a);
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
