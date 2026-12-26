@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ergon Network</title>
+  <title>Omnia Nexus Ergo</title>
   <style>
     :root {
       --bg: #07070c; --card: rgba(16, 16, 22, 0.85); --accent: #ff8c00; --accent2: #ffb347;
@@ -23,7 +23,9 @@
     main { flex: 1; padding: 1.3rem 1.5rem; max-width: 780px; margin: 0 auto; }
     .post, .listing, .wallet-card, .ai-card, .game-card, .nft-card { background: var(--card); backdrop-filter: blur(12px); border-radius: 18px; padding: 1.05rem; margin-bottom: 1.1rem; border: 1px solid var(--border); box-shadow: 0 8px 28px rgba(0,0,0,0.4); }
     .post-header { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.7rem; }
-    .avatar-small { width: 40px; height: 40px; border-radius: 50%; background: #2a2a36; }
+    .avatar-small { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: #2a2a36; }
+    .post-header strong { font-size: 0.92rem; }
+    .post-header .handle { color: var(--muted); font-size: 0.78rem; margin-left: 0.3rem; }
     .media { width: 100%; height: 260px; background: linear-gradient(160deg, #141420, #0a0a10); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--muted); margin-bottom: 0.7rem; position: relative; text-align: center; border: 1px solid rgba(255,140,0,0.1); }
     .badge { background: rgba(255,140,0,0.16); color: var(--accent); font-size: 0.65rem; padding: 0.16rem 0.45rem; border-radius: 999px; border: 1px solid rgba(255,140,0,0.35); }
     button.primary { background: linear-gradient(135deg, var(--accent), #ff6a00); color: #000; border: none; padding: 0.5rem 1rem; border-radius: 999px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(255,140,0,0.35); }
@@ -40,7 +42,7 @@
 <body>
   <nav>
     <h1>Ergon</h1>
-    <div class="web4-badge">Real-world utility · Fee-funded · User-controlled</div>
+    <div class="web4-badge">ErgoScript first · ICP cloud · Multi-chain</div>
     <a href="#" class="active" onclick="show('feed')">Home</a>
     <a href="#" onclick="show('market')">Marketplace</a>
     <a href="#" onclick="show('wallet')">Wallet</a>
@@ -67,18 +69,35 @@
   <main>
     <div id="feed">
       <div class="post">
-        <div class="badge">Vision</div>
-        <p style="font-size:0.95rem;margin:0.5rem 0;line-height:1.45"><strong>Ergon is a fee-funded super-app concept on Ergo focused on real-world utility.</strong><br><br>
-        Marketplace for actual goods, payments, insurance ideas, and tools people can use.  
-        Pseudonymous by default. Optional verification for higher trust.  
-        Fees and limits raise the cost of bots. AI helps users but does not act freely.</p>
+        <div class="badge">Vision · Ergon Network</div>
+        <p style="font-size:0.95rem;margin:0.5rem 0;line-height:1.45"><strong>Ergon Network starts on Ergo — privacy, security, and complex contracts in ErgoScript first.</strong><br><br>
+        Marketplace, insurance, payments, social, and tools with strong guarantees.<br>
+        <strong>ICP (Internet Computer)</strong> is the decentralized cloud layer for frontend, AI agents, and always-on services.<br>
+        High-speed apps come later and merge into the Omnia Nexus Ergo vision.</p>
       </div>
       <div class="post">
-        <div class="post-header"><div class="avatar-small"></div><div><strong>alex.ergo</strong> <span class="badge">Verified</span></div></div>
-        <div class="media">Post</div>
-        <p>New listing + NFT drop. Pay with ERG, Visa, or PayPal.</p>
-        <button class="secondary" onclick="show('ai')">Ask AI</button>
-        <button class="secondary" onclick="show('nft')">View Auction</button>
+        <div class="post-header">
+          <img class="avatar-small" src="https://i.pravatar.cc/80?img=12" alt="user">
+          <div>
+            <strong>Alex M.</strong>
+            <span class="handle">@alexm</span>
+          </div>
+        </div>
+        <div class="media" style="height:220px;background:url('https://images.unsplash.com/photo-1627123424574-724758594e93?w=600') center/cover"></div>
+        <p>Just listed a handmade leather wallet. Real item, ships from UK.</p>
+        <div class="badge">Marketplace · Real goods</div>
+      </div>
+
+      <div class="post">
+        <div class="post-header">
+          <img class="avatar-small" src="https://i.pravatar.cc/80?img=32" alt="user">
+          <div>
+            <strong>Sam K.</strong>
+            <span class="handle">@samk</span>
+          </div>
+        </div>
+        <div class="media" style="height:220px;background:url('https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600') center/cover"></div>
+        <p>Small batch of plants available. Pickup or local delivery.</p>
       </div>
     </div>
 
@@ -87,8 +106,12 @@
     <div id="market" style="display:none">
       <h2>Marketplace</h2>
       <div class="listing post">
-        <strong>Handmade wallet</strong> <span class="badge">Escrow</span>
-        <div class="media">Item</div>
+        <div class="post-header">
+          <img class="avatar-small" src="https://i.pravatar.cc/80?img=12" alt="seller">
+          <div><strong>Alex M.</strong> <span class="handle">@alexm</span></div>
+        </div>
+        <strong>Handmade leather wallet</strong> <span class="badge">Escrow · Real goods</span>
+        <div class="media" style="height:220px;background:url('https://images.unsplash.com/photo-1627123424574-724758594e93?w=600') center/cover"></div>
         <div class="bid">1.2 ERG</div>
         <div class="pay-logos"><span>ERG</span><span class="visa">VISA</span><span class="mc">MC</span><span class="paypal">PayPal</span></div>
         <button class="primary">Buy</button>
@@ -99,6 +122,21 @@
     <!-- NFT Auction -->
     <div id="nft" style="display:none">
       <h2>NFT Auction</h2>
+
+      <div class="nft-card">
+        <div class="badge">Featured · Genesis</div>
+        <div class="media" style="height:300px;background:#0a0a12;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.85rem;text-align:center;padding:1rem">Omnia-Nexus-Ergo-Network<br>The Dream Team<br><small>(upload as nft-genesis.png)</small></div>
+        <div class="post-header">
+          <img class="avatar-small" src="https://i.pravatar.cc/80?img=68" alt="creator">
+          <div><strong>Ergon</strong> <span class="handle">· Creator</span></div>
+        </div>
+        <h3 style="margin:0.3rem 0">The Dream Team</h3>
+        <p style="font-size:0.86rem;color:var(--muted)">Genesis NFT of Ergon Network. Part of the Plasma Tarot Key Cards and board game. Builders, guardians, and allies from many dimensions around the Omnia-Nexus-Ergo-Network core.</p>
+        <div class="bid">Genesis piece</div>
+        <button class="primary">View</button>
+        <button class="secondary" onclick="show('ai')">Ask AI</button>
+      </div>
+
       <div class="nft-card">
         <div class="badge">Live Auction · Ends in 4h 12m</div>
         <div class="media" style="height:280px">Ergon Genesis #042<br>Unique artwork</div>
@@ -474,11 +512,18 @@
     <div id="discover" style="display:none">
       <h2>Discover</h2>
       <div class="post">
+        <div class="badge">Architecture</div>
+        <p style="font-size:0.88rem"><strong>Ergo + ErgoScript</strong> — security & complex contracts<br>
+        <strong>ICP (Internet Computer)</strong> — decentralized cloud, canisters, frontend & AI agents<br>
+        <strong>Ethereum L2</strong> — public settlement & stablecoins<br>
+        High-speed layers settle final results back to Ergo.</p>
+      </div>
+      <div class="post">
         <div class="badge">Developer Portal</div>
         <p>Add games, news feeds, or bridges. Submit a contract + metadata; community or fee-pool can feature it.</p>
         <button class="primary" onclick="alert('Submit game: ErgoScript + frontend URL + description')">Add Game</button>
         <button class="secondary" onclick="alert('Submit news source or on-chain announcement')">Add News</button>
-        <button class="secondary" onclick="alert('Register bridge / other-chain link')">Add Chain Link</button>
+        <button class="secondary" onclick="alert('Register bridge / ICP canister / other-chain link')">Add Chain / ICP Link</button>
       </div>
 
       <h3>Games <small style="color:var(--muted)">(extensible)</small></h3>
