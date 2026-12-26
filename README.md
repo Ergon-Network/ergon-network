@@ -1,22 +1,35 @@
 # Ergon Network — Prototype
 
-Open-source concept for a fee-funded, non-custodial super-app on Ergo focused on **real-world utility**.
+Current focus: **Ergo blockchain** — privacy, security, and complex contracts written in **ErgoScript**.
 
 ## Vision
-- Real-world leaning: marketplace for physical/real goods, payments, insurance concepts, education, games
-- Pseudonymous by default, with optional verification for higher-trust actions
-- Economic costs (fees, storage rent) and limits to raise the cost of bots and spam
-- AI (including external models such as Amazon Ergo) assists users but does not act freely
-- NFTs preferred when tied to something real or clearly useful
-- Users keep control of keys; contracts enforce clear rules
+Ergon Network is the Ergo-first foundation.
+
+- Build and harden privacy-sensitive and high-assurance features on Ergo using ErgoScript
+- Marketplace, insurance, payments, social, and tools with strong contractual guarantees
+- High-speed and cloud features will be separate apps / layers that later merge into the broader **Omnia Nexus Ergo** superapp
+- **ICP (Internet Computer)** is added as the decentralized cloud / web-serving layer
+
+**Current stage:** Complete the Ergo security and privacy layer (ErgoScript contracts).  
+**Later stages:** Ethereum L2 settlement, ICP canisters for cloud & frontend, high-speed apps — then compose everything.
+
+## Architecture (short)
+| Layer | Role |
+|-------|------|
+| **Ergo + ErgoScript** | Highest assurance: escrow, insurance rules, privacy-aware agreements, settlement finality |
+| **Ethereum L2** | Public settlement, stablecoins, everyday ownership |
+| **ICP (Internet Computer)** | Decentralized cloud: canisters for frontend, AI agents, storage, always-on services |
+| **High-speed** | Real-time poker, live tips, game loops (settles back to Ergo / L2) |
+| **Off-chain** | Feeds, matching, video delivery where needed |
 
 ## What’s in this prototype
-- Single-file HTML demo (`ergon_app.html`)
-- Early ErgoScript sketches (marketplace, tips, fee pool, agent permissions, insurance patterns)
+- Single-file HTML demo of the Ergon Network concept
+- Early ErgoScript sketches
+- Vision notes for ICP as the Internet Computer cloud layer
 
 ## Status
-Early visual prototype + contract sketches.  
-Not deployed. Not a finished product.
+Early visual prototype.  
+Not deployed.
 
-## How to try it
-Open `ergon_app.html` in any browser.
+## Related
+See `PROJECT_BIBLE.md` for the full Omnia Nexus Ergo direction (including ICP).
