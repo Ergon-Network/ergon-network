@@ -79,6 +79,7 @@
     <a href="#" onclick="show('live')">Live</a>
     <a href="#" onclick="show('messages')">Messages</a>
     <a href="#" onclick="show('dating')">Dating</a>
+    <a href="#" onclick="show('ergobate')" style="color:#ff6b9d">Ergobate 18+</a>
     <a href="#" onclick="show('groups')">Groups</a>
     <a href="#" onclick="show('discover')">Discover</a>
     <a href="#" onclick="show('create')">Create</a>
@@ -936,6 +937,89 @@
       </div>
     </div>
 
+
+    <!-- Ergobate 18+ gated section -->
+    <div id="ergobate" style="display:none">
+      <h2 style="color:#ff6b9d">Ergobate <span style="font-size:0.7rem;background:#ff6b9d;color:#111;padding:0.15rem 0.45rem;border-radius:6px">18+</span></h2>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.8rem">Adult live &amp; creator platform. Extra identity verification required. No bots. Real humans only.</p>
+
+      <!-- Gate -->
+      <div id="ergoGate" class="post" style="border-color:rgba(255,107,157,0.35)">
+        <div class="badge" style="background:rgba(255,107,157,0.15);color:#ff6b9d">Security layer · ID + Selfie</div>
+        <p style="font-size:0.9rem;line-height:1.45">Before you can enter Ergobate you must complete a one-time identity check. This protects creators and keeps the room free of bots and underage accounts.</p>
+        <ol style="font-size:0.85rem;color:var(--muted);padding-left:1.2rem;line-height:1.6">
+          <li>Confirm you are 18+</li>
+          <li>Upload passport or national ID card</li>
+          <li>Take a live selfie that matches the document</li>
+        </ol>
+
+        <div style="margin:0.9rem 0">
+          <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem;cursor:pointer">
+            <input type="checkbox" id="ageConfirm"> I confirm I am 18 years or older
+          </label>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:0.55rem;margin:0.8rem 0">
+          <label class="secondary" style="display:block;text-align:center;padding:0.7rem;cursor:pointer;border-radius:12px">
+            📄 Upload Passport / ID card
+            <input type="file" id="idUpload" accept="image/*,.pdf" style="display:none" onchange="document.getElementById('idStatus').textContent='ID selected ✓'">
+          </label>
+          <span id="idStatus" style="font-size:0.78rem;color:var(--muted)">No document selected</span>
+
+          <label class="secondary" style="display:block;text-align:center;padding:0.7rem;cursor:pointer;border-radius:12px">
+            🤳 Take / Upload Selfie
+            <input type="file" id="selfieUpload" accept="image/*" capture="user" style="display:none" onchange="document.getElementById('selfieStatus').textContent='Selfie selected ✓'">
+          </label>
+          <span id="selfieStatus" style="font-size:0.78rem;color:var(--muted)">No selfie selected</span>
+        </div>
+
+        <button class="primary" style="width:100%;margin-top:0.6rem;background:linear-gradient(90deg,#ff6b9d,#c44569)" onclick="tryUnlockErgobate()">Verify &amp; Enter Ergobate</button>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:0.7rem">Prototype only. Real production would use encrypted on-device checks + optional zero-knowledge age proofs settled on Ergo. Documents never leave your device in the final design.</p>
+      </div>
+
+      <!-- Unlocked content (hidden until verified) -->
+      <div id="ergoRoom" style="display:none">
+        <div class="post" style="border-color:rgba(255,107,157,0.3)">
+          <div class="badge" style="background:rgba(255,107,157,0.15);color:#ff6b9d">Verified · Welcome</div>
+          <p style="font-size:0.9rem">Identity check passed. You can now browse live rooms and creators.</p>
+        </div>
+
+        <div class="post">
+          <div class="badge">Live now</div>
+          <div class="game-grid">
+            <div class="media" style="height:160px;background:linear-gradient(160deg,#2a1020,#0a0a12);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px">
+              <span style="font-size:1.4rem">● LIVE</span>
+              <small style="color:var(--muted)">Creator room</small>
+            </div>
+            <div class="media" style="height:160px;background:linear-gradient(160deg,#1a1028,#0a0a12);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px">
+              <span style="font-size:1.4rem">● LIVE</span>
+              <small style="color:var(--muted)">Private show</small>
+            </div>
+            <div class="media" style="height:160px;background:linear-gradient(160deg,#201018,#0a0a12);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px">
+              <span style="font-size:1.4rem">● LIVE</span>
+              <small style="color:var(--muted)">Group room</small>
+            </div>
+            <div class="media" style="height:160px;background:linear-gradient(160deg,#181020,#0a0a12);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px">
+              <span style="font-size:1.4rem">+</span>
+              <small style="color:var(--muted)">Go live</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="post">
+          <div class="badge">Tips &amp; tokens</div>
+          <p style="font-size:0.88rem">Tip creators in ERG or stable tokens. High-value tips can settle under ErgoScript escrow. Platform takes a small fee that funds the network.</p>
+          <button class="primary">Buy tokens</button>
+          <button class="secondary">My tips</button>
+        </div>
+
+        <div class="post">
+          <div class="badge">Rules</div>
+          <p style="font-size:0.85rem;color:var(--muted);line-height:1.5">18+ only. No underage content. No bots. Creators and viewers both pass the same ID + selfie check. Report = instant review. Ergo settlement for disputes.</p>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <script>
@@ -966,6 +1050,27 @@
       card.insertBefore(q, a);
       input.value = '';
     }
+    function tryUnlockErgobate() {
+      const age = document.getElementById('ageConfirm');
+      const id = document.getElementById('idUpload');
+      const selfie = document.getElementById('selfieUpload');
+      if (!age || !age.checked) { alert('Please confirm you are 18+'); return; }
+      if (!id || !id.files || !id.files.length) { alert('Please upload your passport or ID card'); return; }
+      if (!selfie || !selfie.files || !selfie.files.length) { alert('Please take or upload a selfie'); return; }
+      document.getElementById('ergoGate').style.display = 'none';
+      document.getElementById('ergoRoom').style.display = 'block';
+      try { localStorage.setItem('ergobate_verified', '1'); } catch(e) {}
+    }
+    (function(){
+      try {
+        if (localStorage.getItem('ergobate_verified') === '1') {
+          const g = document.getElementById('ergoGate');
+          const r = document.getElementById('ergoRoom');
+          if (g) g.style.display = 'none';
+          if (r) r.style.display = 'block';
+        }
+      } catch(e) {}
+    })();
   </script>
 </body>
 </html>
