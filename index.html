@@ -75,17 +75,46 @@
         <strong>ICP</strong> — decentralized cloud for frontend and AI agents.<br>
         High-value outcomes settle back under ErgoScript.</p>
       </div>
+      <div class="post" style="padding:0.7rem">
+        <div class="post-header">
+          <img class="avatar-small" src="https://i.pravatar.cc/80?img=12" alt="me">
+          <input type="text" placeholder="What's on your mind?" style="flex:1;padding:0.5rem 0.8rem;border-radius:999px;border:1px solid var(--border);background:#111;color:var(--text)">
+        </div>
+        <div style="display:flex;gap:0.4rem;margin-top:0.5rem;flex-wrap:wrap">
+          <button class="secondary">📷 Photo</button>
+          <button class="secondary" onclick="show('live')">● Live</button>
+          <button class="secondary" onclick="show('reels')">Reels</button>
+          <button class="secondary">Feeling</button>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="badge">Stories</div>
+        <div style="display:flex;gap:0.6rem;overflow-x:auto;padding:0.3rem 0">
+          <div style="text-align:center;min-width:64px"><div class="avatar-small" style="margin:0 auto;border:2px solid var(--accent)"></div><small>You</small></div>
+          <div style="text-align:center;min-width:64px"><img class="avatar-small" src="https://i.pravatar.cc/80?img=12" style="margin:0 auto;border:2px solid var(--accent)"><small>Alex</small></div>
+          <div style="text-align:center;min-width:64px"><img class="avatar-small" src="https://i.pravatar.cc/80?img=32" style="margin:0 auto;border:2px solid var(--accent)"><small>Sam</small></div>
+          <div style="text-align:center;min-width:64px"><img class="avatar-small" src="https://i.pravatar.cc/80?img=47" style="margin:0 auto;border:2px solid var(--accent)"><small>Live</small></div>
+        </div>
+      </div>
+
       <div class="post">
         <div class="post-header">
           <img class="avatar-small" src="https://i.pravatar.cc/80?img=12" alt="user">
           <div>
             <strong>Alex M.</strong>
-            <span class="handle">@alexm</span>
+            <span class="handle">@alexm · 2h · 🌍</span>
           </div>
         </div>
+        <p>Just listed a handmade leather wallet. Real item, ships from UK. Escrow on Ergo.</p>
         <div class="media" style="height:220px;background:url('https://images.unsplash.com/photo-1627123424574-724758594e93?w=600') center/cover"></div>
-        <p>Just listed a handmade leather wallet. Real item, ships from UK.</p>
         <div class="badge">Marketplace · Real goods</div>
+        <div style="display:flex;gap:0.4rem;margin-top:0.6rem;flex-wrap:wrap">
+          <button class="secondary">👍 Like 24</button>
+          <button class="secondary">💬 Comment 6</button>
+          <button class="secondary">↗ Share</button>
+          <button class="secondary" onclick="show('market')">View listing</button>
+        </div>
       </div>
 
       <div class="post">
@@ -93,29 +122,102 @@
           <img class="avatar-small" src="https://i.pravatar.cc/80?img=32" alt="user">
           <div>
             <strong>Sam K.</strong>
-            <span class="handle">@samk</span>
+            <span class="handle">@samk · 5h</span>
           </div>
         </div>
-        <div class="media" style="height:220px;background:url('https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600') center/cover"></div>
-        <p>Small batch of plants available. Pickup or local delivery.</p>
+        <p>Small batch of plants available. Pickup or local delivery. Also free cuttings on <button class="secondary" style="padding:0.1rem 0.4rem" onclick="show('share')">Share</button>.</p>
+        <div class="media" style="height:200px;background:url('https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600') center/cover"></div>
+        <div style="display:flex;gap:0.4rem;margin-top:0.6rem;flex-wrap:wrap">
+          <button class="secondary">👍 41</button>
+          <button class="secondary">💬 12</button>
+          <button class="secondary">↗ Share</button>
+          <button class="secondary">Tip ERG</button>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="post-header">
+          <img class="avatar-small" src="https://i.pravatar.cc/80?img=15" alt="user">
+          <div><strong>Maya · Food Hero</strong> <span class="handle">· 20m</span></div>
+        </div>
+        <p>Bakery surplus listed on Share — bread & pastries until 9pm. 0.8 km away.</p>
+        <button class="primary" onclick="show('share')">Open Share</button>
+        <button class="secondary">👍 9</button>
       </div>
     </div>
 
-    <div id="reels" style="display:none"><h2>Reels</h2><div class="post"><div class="media" style="height:380px">Reel</div><button class="primary">Tip</button></div></div>
+    <div id="reels" style="display:none">
+      <h2>Reels</h2>
+      <div class="post">
+        <div class="badge">For You</div>
+        <div class="media" style="height:480px;background:linear-gradient(180deg,#1a1020,#0a0a12);display:flex;align-items:flex-end;justify-content:center;padding:1rem">
+          <div style="width:100%">
+            <strong>@sigma.clips</strong>
+            <p style="font-size:0.85rem;margin:0.3rem 0">15s · ErgoScript escrow demo</p>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+              <button class="secondary">♥ 3.1k</button>
+              <button class="secondary">💬 180</button>
+              <button class="secondary">↗</button>
+              <button class="primary">Tip</button>
+              <button class="primary">Follow</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="post">
+        <button class="secondary">Following</button>
+        <button class="secondary">Nearby</button>
+        <button class="secondary" onclick="show('live')">Go Live</button>
+        <button class="primary">Create reel</button>
+      </div>
+    </div>
 
     <div id="market" style="display:none">
       <h2>Marketplace</h2>
+      <div class="post" style="padding:0.7rem 1rem">
+        <input type="search" placeholder="Search products, brands, categories…" style="width:100%;padding:0.55rem 0.8rem;border-radius:10px;border:1px solid var(--border);background:#111;color:var(--text)">
+        <div class="pay-logos" style="margin-top:0.6rem">
+          <span>All</span><span>Electronics</span><span>Home</span><span>Fashion</span><span>Food</span><span>Tools</span><span>Deals</span>
+        </div>
+      </div>
       <div class="listing post">
+        <div class="badge">Amazon-style · Escrow · Ships UK</div>
         <div class="post-header">
           <img class="avatar-small" src="https://i.pravatar.cc/80?img=12" alt="seller">
-          <div><strong>Alex M.</strong> <span class="handle">@alexm</span></div>
+          <div><strong>Alex M.</strong> <span class="handle">@alexm · 4.9 ★ (128)</span></div>
         </div>
-        <strong>Handmade leather wallet</strong> <span class="badge">Escrow · Real goods</span>
-        <div class="media" style="height:220px;background:url('https://images.unsplash.com/photo-1627123424574-724758594e93?w=600') center/cover"></div>
-        <div class="bid">1.2 ERG</div>
+        <strong>Handmade leather wallet</strong>
+        <div class="media" style="height:200px;background:url('https://images.unsplash.com/photo-1627123424574-724758594e93?w=600') center/cover"></div>
+        <div class="bid">1.2 ERG · ~£2.40</div>
+        <p style="font-size:0.8rem;color:var(--muted)">Free local pickup · Or ship 2–4 days · Return 14 days · Real goods only</p>
         <div class="pay-logos"><span>ERG</span><span class="visa">VISA</span><span class="mc">MC</span><span class="paypal">PayPal</span></div>
-        <button class="primary">Buy</button>
+        <button class="primary">Add to cart</button>
+        <button class="primary">Buy now</button>
+        <button class="secondary">★ Save</button>
         <button class="secondary" onclick="show('wallet')">Wallet</button>
+      </div>
+      <div class="listing post">
+        <div class="badge">Sponsored · Top rated</div>
+        <strong>Noise-cancelling headphones</strong>
+        <div class="media" style="height:160px;background:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600') center/cover"></div>
+        <div class="bid">8.5 ERG · 4.7 ★ (2.1k)</div>
+        <p style="font-size:0.8rem;color:var(--muted)">In stock · Ships tomorrow · Escrow held until delivery confirmed</p>
+        <button class="primary">Buy now</button>
+        <button class="secondary">Compare</button>
+      </div>
+      <div class="listing post">
+        <div class="badge">Deal of the day</div>
+        <strong>Organic coffee beans 1kg</strong>
+        <div class="media" style="height:140px;background:url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600') center/cover"></div>
+        <div class="bid">0.9 ERG <span style="text-decoration:line-through;color:var(--muted);font-size:0.85rem">1.4 ERG</span></div>
+        <button class="primary">Buy</button>
+        <button class="secondary">Subscribe & save</button>
+      </div>
+      <div class="post">
+        <strong>Your cart (2)</strong>
+        <p style="font-size:0.85rem">Wallet + Headphones · Subtotal 9.7 ERG</p>
+        <button class="primary">Checkout with escrow</button>
+        <button class="secondary">Continue shopping</button>
       </div>
     </div>
 
@@ -158,41 +260,90 @@
 
     <!-- Games -->
     <div id="games" style="display:none">
-      <h2>Games</h2>
+      <h2>Games · Poker</h2>
+      <div class="post">
+        <div class="badge">CoinPoker-style · Tournament · Escrow pot</div>
+        <strong>Sunday Million · Ergon Edition</strong>
+        <p style="font-size:0.85rem;color:var(--muted)">Buy-in 2 ERG · 180 players · Prize pool ~320 ERG · Starts in 1h 12m</p>
+        <div class="pay-logos"><span>ERG</span><span>USDT</span><span class="visa">VISA</span></div>
+        <button class="primary">Register</button>
+        <button class="secondary">Late reg</button>
+        <button class="secondary" onclick="show('ai')">AI odds</button>
+      </div>
       <div class="game-grid">
         <div class="game-card">
-          <div class="media" style="height:140px">Dice</div>
+          <div class="media" style="height:120px">NL Hold'em</div>
+          <strong>Cash table · 0.05/0.1</strong>
+          <p style="font-size:0.78rem;color:var(--muted)">6-max · Escrow · 4 seats open</p>
+          <button class="primary">Sit</button>
+        </div>
+        <div class="game-card">
+          <div class="media" style="height:120px">Sit & Go</div>
+          <strong>Turbo SNG · 1 ERG</strong>
+          <p style="font-size:0.78rem;color:var(--muted)">9 players · Winner takes ~8.5 ERG</p>
+          <button class="primary">Join</button>
+        </div>
+        <div class="game-card">
+          <div class="media" style="height:120px">Dice</div>
           <strong>Ergo Dice</strong>
-          <p style="font-size:0.8rem;color:var(--muted)">Provably fair · Bet ERG</p>
+          <p style="font-size:0.78rem;color:var(--muted)">Provably fair · Bet ERG</p>
           <button class="primary">Play</button>
         </div>
         <div class="game-card">
-          <div class="media" style="height:140px">Cards</div>
-          <strong>Sigma Poker</strong>
-          <p style="font-size:0.8rem;color:var(--muted)">Heads-up · Escrow pot</p>
-          <button class="primary">Join Table</button>
-        </div>
-        <div class="game-card">
-          <div class="media" style="height:140px">Predict</div>
-          <strong>Prediction Market</strong>
-          <p style="font-size:0.8rem;color:var(--muted)">On-chain outcomes</p>
-          <button class="secondary">View Markets</button>
-        </div>
-        <div class="game-card">
-          <div class="media" style="height:140px">NFT Battle</div>
-          <strong>Avatar Arena</strong>
-          <p style="font-size:0.8rem;color:var(--muted)">Use your NFTs</p>
-          <button class="secondary">Enter</button>
+          <div class="media" style="height:120px">MTT</div>
+          <strong>Daily freeroll</strong>
+          <p style="font-size:0.78rem;color:var(--muted)">0 buy-in · 50 ERG prize · Ranked</p>
+          <button class="secondary">Register</button>
         </div>
       </div>
-      <div class="post" style="margin-top:1rem">
-        <strong>Daily Challenge</strong>
-        <p>Win a share of the tip pool. <span class="badge">0.4 ERG prize</span></p>
-        <button class="primary" onclick="show('ai')">AI Strategy Tip</button>
+      <div class="post">
+        <strong>Your poker stats</strong>
+        <p style="font-size:0.85rem">Hands: 1,240 · ROI +12% · Rank #84 this week · Bankroll 18.6 ERG</p>
+        <button class="secondary">Hand history</button>
+        <button class="secondary">Leaderboard</button>
+        <button class="secondary" onclick="show('wallet')">Deposit</button>
+      </div>
+      <div class="post">
+        <strong>How pots work</strong>
+        <p style="font-size:0.85rem">Buy-ins locked in ErgoScript escrow. Winner claim + rake to fee pool. Optional AI coach tips mid-session.</p>
       </div>
     </div>
 
-    <div id="live" style="display:none"><h2>Live</h2><div class="post"><div class="media">LIVE · 342</div><button class="primary">Join</button></div></div>
+    <div id="live" style="display:none">
+      <h2>Live · For You</h2>
+      <div class="post">
+        <div class="badge">LIVE · 12.4k watching</div>
+        <div class="post-header">
+          <img class="avatar-small" src="https://i.pravatar.cc/80?img=47" alt="host">
+          <div><strong>sigma.stream</strong> <span class="handle">· Ergo builder</span></div>
+        </div>
+        <div class="media" style="height:420px;background:linear-gradient(160deg,#1a0a20,#0a0a18);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem">
+          <span style="font-size:2rem">● LIVE</span>
+          <span style="color:var(--muted);font-size:0.9rem">Building on ErgoScript · AMA</span>
+        </div>
+        <p style="font-size:0.9rem">Ship surplus + marketplace tips. Ask anything.</p>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin:0.5rem 0">
+          <button class="secondary">♥ 8.2k</button>
+          <button class="secondary">💬 940</button>
+          <button class="secondary">↗ Share</button>
+          <button class="primary">Follow</button>
+          <button class="primary">Tip ERG</button>
+        </div>
+        <div class="ai-bubble" style="font-size:0.8rem">Chat: “When mainnet escrow?” · “Love the Share tab”</div>
+        <button class="secondary">Open full chat</button>
+        <button class="secondary">Go live yourself</button>
+      </div>
+      <div class="post">
+        <div class="badge">Upcoming · 20:00</div>
+        <strong>Plasma Tarot drop live reveal</strong>
+        <p style="font-size:0.85rem;color:var(--muted)">Set reminder · Push when host starts</p>
+        <button class="secondary">Remind me</button>
+      </div>
+      <div class="post">
+        <strong>For You · Following · Nearby</strong>
+        <p style="font-size:0.85rem;color:var(--muted)">TikTok-style feed of live + short clips. Tips settle on Ergo. Optional age gate for some streams.</p>
+      </div>
+    </div>
     <div id="messages" style="display:none"><h2>Messages</h2><div class="post"><button class="secondary" onclick="show('ai')">AI Assist</button><div class="ai-bubble">Chat placeholder</div></div></div>
     <div id="dating" style="display:none">
       <h2>Dating</h2>
