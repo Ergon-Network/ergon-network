@@ -790,12 +790,70 @@
     <div id="profile" style="display:none">
       <h2>Profile</h2>
       <div class="post">
+        <div style="height:120px;background:linear-gradient(135deg,#1a0a08,#2a1508);border-radius:14px 14px 0 0;margin:-1.05rem -1.05rem 0;position:relative"></div>
+        <div style="display:flex;align-items:flex-end;gap:1rem;margin-top:-40px;padding:0 0.2rem">
+          <img class="avatar-small" src="https://pbs.twimg.com/profile_images/2062934316317851648/UuOh2ngI.jpg" alt="Ergo Kalamees" style="width:88px;height:88px;border:3px solid var(--bg);border-radius:50%;object-fit:cover;background:#2a2a36">
+          <div style="padding-bottom:0.3rem">
+            <strong style="font-size:1.15rem">Ergo Kalamees</strong><br>
+            <span class="handle">@ergo_kalamees · Ergon Network</span>
+          </div>
+        </div>
+        <p style="margin:0.8rem 0 0.4rem;font-size:0.9rem">I Think, Therefore I am.</p>
+        <p style="font-size:0.8rem;color:var(--muted)">Building Ergon Network / Omnia Nexus Ergo · ErgoScript first · London</p>
+        <div class="pay-logos" style="margin:0.6rem 0">
+          <span>Ergo</span><span>Open source</span><span>SuperApp</span>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.6rem">
+          <button class="primary">Add friend</button>
+          <button class="secondary">Message</button>
+          <button class="secondary">Follow</button>
+          <button class="secondary" onclick="show('wallet')">Wallet</button>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="badge">About</div>
+        <p style="font-size:0.88rem;line-height:1.45">Founder vision behind <strong>Ergon Network</strong> — fee-funded, real-world utility super-app on Ergo. Security and complex contracts in ErgoScript first; Solana, Cardano, ICP and L2 compose later into Omnia Nexus Ergo.</p>
+        <p style="font-size:0.85rem;color:var(--muted)">Links</p>
+        <div class="pay-logos">
+          <span>X @ergo_kalamees</span>
+          <span>GitHub Ergon-Network</span>
+          <span>Reddit Ergo-EST</span>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="badge">Photos & media</div>
+        <div class="game-grid">
+          <div class="media" style="height:110px;background:url('https://pbs.twimg.com/profile_images/2062934316317851648/UuOh2ngI.jpg') center/cover;border-radius:12px"></div>
+          <div class="media" style="height:110px;background:#0a0a12;display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:var(--muted);text-align:center;padding:0.5rem">Dream Team<br>Genesis NFT</div>
+          <div class="media" style="height:110px;background:url('https://images.unsplash.com/photo-1639763486776-9b0d0f0b0b0b?w=400') center/cover;border-radius:12px"></div>
+          <div class="media" style="height:110px;background:linear-gradient(160deg,#1a1020,#0a0a12);display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:var(--muted)">Prototype<br>screens</div>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:0.5rem">Public avatar from X. Project art & prototype shots. Add more photos from your device later.</p>
+      </div>
+
+      <div class="post">
+        <div class="badge">Posts</div>
+        <p style="font-size:0.9rem"><strong>Ergo Kalamees</strong> · shared prototype update</p>
+        <p style="font-size:0.85rem">Ergon Network live on GitHub Pages — Marketplace, Share (Olio-style), Poker, Live, Wallet, Insurance. ErgoScript first.</p>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.5rem">
+          <button class="secondary">👍 Like</button>
+          <button class="secondary">💬 Comment</button>
+          <button class="secondary">↗ Share</button>
+        </div>
+      </div>
+
+      <div class="post">
         <button class="secondary" onclick="show('wallet')">Wallet</button>
         <button class="secondary" onclick="show('bank')">Bank</button>
         <button class="secondary" onclick="show('nft')">My NFTs</button>
+        <button class="secondary" onclick="show('share')">Share listings</button>
         <button class="secondary" onclick="show('ai')">AI</button>
+        <button class="secondary">Edit profile</button>
       </div>
     </div>
+
   </main>
 
   <script>
