@@ -45,6 +45,7 @@
     <div class="web4-badge">ErgoScript · Solana · Cardano · ICP</div>
     <a href="#" class="active" onclick="show('feed')">Home</a>
     <a href="#" onclick="show('market')">Marketplace</a>
+    <a href="#" onclick="show('share')">Share (Olio-style)</a>
     <a href="#" onclick="show('wallet')">Wallet</a>
     <a href="#" onclick="show('bank')">Ergo Bank</a>
     <a href="#" onclick="show('insurance')">Insurance</a>
@@ -252,6 +253,67 @@
       </div>
     </div>
     <div id="groups" style="display:none"><h2>Groups</h2><div class="post"><strong>Ergo Builders</strong><button class="primary">Join</button></div></div>
+
+    <!-- Share / Charity — Olio-style -->
+    <div id="share" style="display:none">
+      <h2>Share · Waste Less</h2>
+      <p style="color:var(--muted);font-size:0.88rem;margin:0 0 1rem">Olio-style local sharing. Free surplus food & household items. Borrow, lend, request. Optional tip in ERG. Reputation on Ergo.</p>
+
+      <div class="post">
+        <div class="badge">Free food · Nearby</div>
+        <div class="post-header">
+          <img class="avatar-small" src="https://i.pravatar.cc/80?img=15" alt="hero">
+          <div><strong>Maya · Food Hero</strong> <span class="handle">@maya · 0.8 km</span></div>
+        </div>
+        <div class="media" style="height:180px;background:url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600') center/cover"></div>
+        <strong>Bakery surplus — bread, pastries</strong>
+        <p style="font-size:0.85rem;color:var(--muted)">Collected from local bakery. Pickup until 9pm. Allergen note in messages.</p>
+        <button class="primary" onclick="alert('Request sent · arrange pickup in Messages')">Request</button>
+        <button class="secondary" onclick="show('messages')">Message</button>
+        <button class="secondary">Map</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">Free · Household</div>
+        <div class="post-header">
+          <img class="avatar-small" src="https://i.pravatar.cc/80?img=33" alt="user">
+          <div><strong>Tom R.</strong> <span class="handle">@tomr · 1.2 km</span></div>
+        </div>
+        <div class="media" style="height:180px;background:url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600') center/cover"></div>
+        <strong>Books & kitchen tools</strong>
+        <p style="font-size:0.85rem;color:var(--muted)">Doorstep pickup this evening. First come, first served.</p>
+        <button class="primary">Request</button>
+        <button class="secondary">Wanted list</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">Borrow · Lend</div>
+        <strong>Drill + ladder</strong>
+        <p style="font-size:0.85rem;color:var(--muted)">Lend for weekend projects. Return in 48h. Rating ≥4 preferred. Optional ERG deposit via ErgoScript escrow.</p>
+        <button class="primary">Request borrow</button>
+        <button class="secondary" onclick="show('wallet')">Escrow tip</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">Wanted</div>
+        <strong>Looking for: camping tent (2-person)</strong>
+        <p style="font-size:0.85rem;color:var(--muted)">This weekend only. Happy to tip in ERG or leave a review.</p>
+        <button class="secondary">Offer yours</button>
+        <button class="primary">Post Wanted</button>
+      </div>
+
+      <div class="post">
+        <strong>How Share works on Ergon</strong>
+        <p style="font-size:0.85rem;line-height:1.45">1. List free food or items with photo + pickup window<br>
+        2. Neighbours request → message → arrange collection<br>
+        3. Rate after pickup (builds reputation)<br>
+        4. Optional: tip in ERG, or use ErgoScript escrow for borrow deposits<br>
+        5. Food Heroes can list surplus from partner shops<br>
+        No sale required — pure share is first-class. Marketplace stays separate for paid goods.</p>
+        <button class="primary">List something free</button>
+        <button class="secondary" onclick="show('ai')">Ask AI for listing tips</button>
+      </div>
+    </div>
 
     <!-- Ergo Trader / Invest (Web4 expanded) -->
     <div id="trade" style="display:none">
