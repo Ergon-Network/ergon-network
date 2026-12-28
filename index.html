@@ -51,7 +51,7 @@
       }
       nav.open { transform: translateX(0); }
       .nav-overlay.open { display: block; }
-      main { padding: 3.2rem 0.9rem 2rem; max-width: 100%; width: 100%; }
+      main { padding: 3.2rem 0.9rem 5.2rem; max-width: 100%; width: 100%; }
       .game-grid { grid-template-columns: 1fr; }
       .media { height: 200px; }
       nav a { padding: 0.7rem 0.9rem; font-size: 0.95rem; }
@@ -69,26 +69,25 @@
     .bottom-nav {
       display: none;
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
-      background: rgba(8,8,12,0.96); backdrop-filter: blur(16px);
+      background: rgba(8,8,12,0.94); backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
-      padding: 0.35rem 0.4rem calc(0.45rem + env(safe-area-inset-bottom));
-      justify-content: space-around; align-items: center;
+      padding: 0.45rem 1.2rem calc(0.55rem + env(safe-area-inset-bottom));
+      justify-content: space-between; align-items: center;
     }
-    .bottom-nav button, .bottom-nav a {
-      background: none; border: none; color: var(--muted);
-      font-size: 0.65rem; display: flex; flex-direction: column;
-      align-items: center; gap: 0.15rem; padding: 0.25rem 0.4rem;
-      cursor: pointer; text-decoration: none; min-width: 52px;
-    }
-    .bottom-nav button span, .bottom-nav a span { font-size: 1.25rem; line-height: 1; }
-    .bottom-nav button.active, .bottom-nav a.active { color: var(--accent); }
     .bottom-nav .create-btn {
-      width: 52px; height: 52px; border-radius: 50%;
+      width: 54px; height: 54px; border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), #ff6b00);
-      color: #111; font-size: 1.8rem; font-weight: 700;
+      color: #111; font-size: 1.9rem; font-weight: 700;
       display: flex; align-items: center; justify-content: center;
-      margin-top: -18px; box-shadow: 0 4px 18px rgba(255,140,0,0.45);
-      border: 3px solid #0c0c12; padding: 0; min-width: 52px;
+      box-shadow: 0 4px 18px rgba(255,140,0,0.45);
+      border: 3px solid #0c0c12; padding: 0; cursor: pointer;
+    }
+    .bottom-nav .call-btn {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(255,255,255,0.06); border: 1px solid #444;
+      color: var(--text); font-size: 1.35rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
     }
     .create-sheet {
       display: none; position: fixed; inset: 0; z-index: 100;
@@ -1198,37 +1197,44 @@
       if (ov) ov.classList.add('open');
     }
 
+    function toggleCall() {
+      document.getElementById('callSheet').classList.toggle('open');
+    }
     function toggleCreate() {
       document.getElementById('createSheet').classList.toggle('open');
     }
   </script>
 
-  <!-- Facebook-style bottom bar -->
+  <!-- Minimal bottom strip: + and Call only -->
   <nav class="bottom-nav" id="bottomNav">
-    <button type="button" onclick="show('feed')" id="tab-home"><span>🏠</span>Home</button>
-    <button type="button" onclick="show('share')" id="tab-share"><span>🎁</span>Charity</button>
     <button type="button" class="create-btn" onclick="toggleCreate()" aria-label="Create">+</button>
-    <button type="button" onclick="show('messages')" id="tab-chat"><span>💬</span>Inbox</button>
-    <button type="button" onclick="showMenu()" id="tab-profile"><span>☰</span>Menu</button>
+    <button type="button" class="call-btn" onclick="toggleCall()" aria-label="Call">📞</button>
   </nav>
 
   <div class="create-sheet" id="createSheet" onclick="if(event.target===this)toggleCreate()">
     <div class="sheet">
       <h3>Create</h3>
       <div class="create-grid">
-        <button type="button" onclick="toggleCreate();alert('Gallery')"><span>🖼️</span>Photo</button>
-        <button type="button" onclick="toggleCreate();alert('Camera')"><span>📷</span>Camera</button>
-        <button type="button" onclick="toggleCreate();alert('Video')"><span>🎬</span>Video</button>
+        <button type="button" onclick="toggleCreate();alert('Open gallery')"><span>🖼️</span>Photo</button>
+        <button type="button" onclick="toggleCreate();alert('Open camera')"><span>📷</span>Camera</button>
+        <button type="button" onclick="toggleCreate();alert('Record video')"><span>🎬</span>Video</button>
         <button type="button" onclick="show('live');toggleCreate()"><span>🔴</span>Live</button>
         <button type="button" onclick="show('reels');toggleCreate()"><span>▶️</span>Reel</button>
         <button type="button" onclick="show('market');toggleCreate()"><span>🛒</span>Sell</button>
-        <button type="button" onclick="show('share');toggleCreate()"><span>🎁</span>Share</button>
+        <button type="button" onclick="show('share');toggleCreate()"><span>🎁</span>Charity</button>
         <button type="button" onclick="show('nft');toggleCreate()"><span>✨</span>NFT</button>
       </div>
-      <div style="display:flex;gap:0.5rem;margin-top:1rem;justify-content:center;flex-wrap:wrap">
-        <button type="button" class="secondary" onclick="alert('Voice call')">📞 Call</button>
-        <button type="button" class="secondary" onclick="alert('Video call')">📹 Video</button>
-        <button type="button" class="secondary" onclick="toggleCreate()">Close</button>
+      <button type="button" class="secondary" style="width:100%;margin-top:0.9rem" onclick="toggleCreate()">Close</button>
+    </div>
+  </div>
+
+  <div class="create-sheet" id="callSheet" onclick="if(event.target===this)toggleCall()">
+    <div class="sheet">
+      <h3>Call</h3>
+      <div style="display:flex;flex-direction:column;gap:0.6rem">
+        <button type="button" class="primary" onclick="alert('Voice call');toggleCall()">📞 Voice call</button>
+        <button type="button" class="primary" onclick="alert('Video call');toggleCall()">📹 Video call</button>
+        <button type="button" class="secondary" onclick="toggleCall()">Close</button>
       </div>
     </div>
   </div>
