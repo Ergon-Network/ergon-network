@@ -1510,16 +1510,24 @@
   <div class="create-sheet" id="createSheet" onclick="if(event.target===this)toggleCreate()">
     <div class="sheet">
       <h3>Create</h3>
+      <p style="text-align:center;font-size:0.78rem;color:var(--muted);margin:-0.3rem 0 0.7rem">What you can do in this app now</p>
       <div class="create-grid">
-        <button type="button" onclick="toggleCreate();alert('Open gallery')"><span>🖼️</span>Photo</button>
-        <button type="button" onclick="toggleCreate();alert('Open camera')"><span>📷</span>Camera</button>
-        <button type="button" onclick="toggleCreate();alert('Record video')"><span>🎬</span>Video</button>
+        <button type="button" onclick="show('feed');toggleCreate()"><span>✏️</span>Post</button>
+        <button type="button" onclick="show('reels');toggleCreate()"><span>🎬</span>Video</button>
         <button type="button" onclick="show('live');toggleCreate()"><span>🔴</span>Live</button>
         <button type="button" onclick="show('reels');toggleCreate()"><span>▶️</span>Reel</button>
-        <button type="button" onclick="show('market');toggleCreate()"><span>🛒</span>Sell</button>
+        <button type="button" onclick="show('market');toggleCreate()"><span>🛒</span>Sell item</button>
         <button type="button" onclick="show('share');toggleCreate()"><span>🎁</span>Charity</button>
         <button type="button" onclick="show('nft');toggleCreate()"><span>✨</span>NFT</button>
         <button type="button" onclick="show('taxi');toggleCreate()"><span>🚕</span>Ride</button>
+        <button type="button" onclick="show('dating');toggleCreate()"><span>💜</span>Dating</button>
+        <button type="button" onclick="show('games');toggleCreate()"><span>🎮</span>Games</button>
+        <button type="button" onclick="show('trade');toggleCreate()"><span>📈</span>Trade</button>
+        <button type="button" onclick="show('education');toggleCreate()"><span>📚</span>Course</button>
+        <button type="button" onclick="show('groups');toggleCreate()"><span>👥</span>Group</button>
+        <button type="button" onclick="show('messages');toggleCreate()"><span>💬</span>Message</button>
+        <button type="button" onclick="show('wallet');toggleCreate()"><span>💳</span>Wallet</button>
+        <button type="button" onclick="show('ergobate');toggleCreate()"><span>🔥</span>21+</button>
       </div>
       <button type="button" class="secondary" style="width:100%;margin-top:0.9rem" onclick="toggleCreate()">Close</button>
     </div>
