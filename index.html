@@ -56,6 +56,15 @@
       .media { height: 200px; }
       nav a { padding: 0.7rem 0.9rem; font-size: 0.95rem; }
     }
+
+    .flag-btn { background: transparent; border: 1px solid #555; color: #aaa; border-radius: 8px; padding: 0.25rem 0.5rem; font-size: 0.75rem; cursor: pointer; }
+    .flag-btn.red { border-color: #e74c3c; color: #e74c3c; }
+    .flag-btn.warn { border-color: #f39c12; color: #f39c12; }
+    .id-badge { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; padding: 0.15rem 0.45rem; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid #333; margin-left: 0.3rem; }
+    .id-badge.verified { border-color: #2ecc71; color: #2ecc71; }
+    .id-badge.unverified { border-color: #f39c12; color: #f39c12; }
+    .id-badge.bot { border-color: #9b59b6; color: #bb8fce; }
+    .id-badge.ai { border-color: #3498db; color: #5dade2; }
   </style>
 </head>
 <body>
@@ -66,7 +75,7 @@
     <div class="web4-badge">ErgoScript · Solana · Cardano · ICP</div>
     <a href="#" class="active" onclick="show('feed')">Home</a>
     <a href="#" onclick="show('market')">Marketplace</a>
-    <a href="#" onclick="show('share')">Share (Olio-style)</a>
+    <a href="#" onclick="show('share')">Charity / Share</a>
     <a href="#" onclick="show('wallet')">Wallet</a>
     <a href="#" onclick="show('bank')">Ergo Bank</a>
     <a href="#" onclick="show('insurance')">Insurance</a>
@@ -394,6 +403,7 @@
     <div id="messages" style="display:none"><h2>Messages</h2><div class="post"><button class="secondary" onclick="show('ai')">AI Assist</button><div class="ai-bubble">Chat placeholder</div></div></div>
     <div id="dating" style="display:none">
       <h2>Dating</h2>
+      <p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.8rem">Main dating requires real verified identity. Display name can be a preferred name, but profile is tied to verified person. No bots.</p>
       <div class="tabs">
         <button class="active">Discover</button>
         <button>Matches</button>
@@ -403,9 +413,13 @@
         <div class="post-header">
           <div class="avatar-small"></div>
           <div>
-            <strong>luna.ergo</strong> · 28 <span class="badge">Verified</span><br>
+            <strong>luna.ergo</strong> · 28
+            <span class="id-badge verified">✓ Verified</span>
+            <span class="id-badge">👩 Woman</span>
+            <br>
             <span style="color:var(--muted);font-size:0.75rem">London · 3 km · Builder · Hiking · Music</span>
           </div>
+          <button class="flag-btn" title="Report" style="margin-left:auto">⚑ Flag</button>
         </div>
         <div class="media">Photo 1 / 4 · Swipe</div>
         <p>Self-custody, long walks, live music. Open to video call or coffee.</p>
@@ -416,14 +430,18 @@
           <button class="secondary" onclick="show('messages')">Message</button>
           <button class="secondary">Video Call</button>
         </div>
-        <div style="margin-top:0.6rem;font-size:0.8rem;color:var(--muted)">
-          Linked: Ergo · Ethereum · Instagram · Optional Facebook
-        </div>
       </div>
       <div class="post">
         <div class="post-header">
           <div class="avatar-small"></div>
-          <div><strong>kai.sigma</strong> · 34<br><span style="color:var(--muted);font-size:0.75rem">Remote · Miner · Concerts</span></div>
+          <div>
+            <strong>kai.sigma</strong> · 34
+            <span class="id-badge unverified">Unverified</span>
+            <span class="id-badge">👨 Man</span>
+            <br>
+            <span style="color:var(--muted);font-size:0.75rem">Remote · Miner · Concerts</span>
+          </div>
+          <button class="flag-btn warn" title="Not verified yet">⚑ Flag</button>
         </div>
         <div class="media">Photo</div>
         <div class="actions">
@@ -431,37 +449,67 @@
           <button class="primary">♥ Like</button>
           <button class="secondary">Video</button>
         </div>
+        <p style="font-size:0.78rem;color:#f39c12;margin-top:0.4rem">Unverified — complete ID + selfie to remove flag risk and unlock full dating.</p>
       </div>
       <div class="post">
-        <strong>More options</strong>
-        <p style="font-size:0.85rem">Age range, distance, interests, height, education, lifestyle, deal-breakers, verified only, video-first, intent (casual / serious / friends).</p>
+        <div class="post-header">
+          <div class="avatar-small" style="background:#2a1a30"></div>
+          <div>
+            <strong>nova_ai</strong>
+            <span class="id-badge ai">🤖 AI</span>
+            <br>
+            <span style="color:var(--muted);font-size:0.75rem">Assistant · Not a human match</span>
+          </div>
+          <button class="flag-btn">⚑</button>
+        </div>
+        <p style="font-size:0.85rem;color:var(--muted)">AI agents are labelled. They cannot appear as human dating profiles.</p>
+      </div>
+      <div class="post">
+        <strong>Identity &amp; flags</strong>
+        <p style="font-size:0.82rem;line-height:1.45;color:var(--muted)">
+          • Main dating profile = real verified person only<br>
+          • Badges show: 👨 Man · 👩 Woman · 🏳️‍⚧️ Trans · 🤖 AI · 🖥 Bot<br>
+          • Unverified accounts show a flag button<br>
+          • Asking for money / antisocial behaviour → red flag (visible to others)<br>
+          • 18+ areas allow privacy names; regular dating does not
+        </p>
         <button class="secondary">Edit Filters</button>
-        <button class="secondary">Boost Profile</button>
         <button class="primary">Create / Edit Profile</button>
       </div>
+    </div>
+    <div id="groups" style="display:none">
+      <h2>Groups</h2>
+      <p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.8rem">Learning &amp; play groups can use any username. Main profile stays real. Optional anonymous mode hides real name only.</p>
       <div class="post">
-        <strong>Cross-platform & chain links</strong>
-        <div class="pay-logos">
-          <span>Ergo</span><span>Bitcoin</span><span>Ethereum</span><span>Solana</span><span>Cardano</span>
-          <span>Facebook</span><span>TikTok</span><span>Instagram</span><span>X</span><span>YouTube</span>
-        </div>
-        <p style="font-size:0.8rem;color:var(--muted)">Optionally link or display profiles from other chains and social platforms. All-in-one.</p>
-        <button class="secondary">Link Accounts</button>
-        <button class="secondary" onclick="show('discover')">All Platforms</button>
+        <strong>Ergo Builders</strong>
+        <span class="id-badge verified">✓</span>
+        <p style="font-size:0.85rem;color:var(--muted)">Learn ErgoScript, review contracts, ship features.</p>
+        <button class="primary">Join</button>
+        <button class="secondary">Any username OK</button>
+      </div>
+      <div class="post">
+        <strong>Plasma Study Circle</strong>
+        <p style="font-size:0.85rem;color:var(--muted)">Discussion &amp; learning. Choose display name freely inside the group.</p>
+        <button class="primary">Join</button>
+      </div>
+      <div class="post">
+        <strong>Poker practice tables</strong>
+        <p style="font-size:0.85rem;color:var(--muted)">Play groups — nicknames allowed. Tournament identity can stay separate from main profile.</p>
+        <button class="primary">Join</button>
       </div>
     </div>
-    <div id="groups" style="display:none"><h2>Groups</h2><div class="post"><strong>Ergo Builders</strong><button class="primary">Join</button></div></div>
 
     <!-- Share / Charity — Olio-style -->
     <div id="share" style="display:none">
-      <h2>Share · Waste Less</h2>
-      <p style="color:var(--muted);font-size:0.88rem;margin:0 0 1rem">Olio-style local sharing. Free surplus food & household items. Borrow, lend, request. Optional tip in ERG. Reputation on Ergo.</p>
+      <h2>Charity / Share (Olio-style)</h2>
+      <p style="color:var(--muted);font-size:0.88rem;margin:0 0 1rem">Charity & local sharing (Olio-style). Free surplus food & household items. Borrow, lend, request. Optional tip in ERG. Reputation on Ergo.</p>
 
       <div class="post">
         <div class="badge">Free food · Nearby</div>
         <div class="post-header">
           <img class="avatar-small" src="https://i.pravatar.cc/80?img=15" alt="hero">
-          <div><strong>Maya · Food Hero</strong> <span class="handle">@maya · 0.8 km</span></div>
+          <div><strong>Maya · Food Hero</strong> <span class="id-badge verified">✓</span> <span class="id-badge">👩</span> <span class="handle">@maya · 0.8 km</span></div>
+          <button class="flag-btn" style="margin-left:auto">⚑</button>
         </div>
         <div class="media" style="height:180px;background:url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600') center/cover"></div>
         <strong>Bakery surplus — bread, pastries</strong>
@@ -879,6 +927,18 @@
       </div>
 
       <div class="post">
+        <div class="badge">Identity rules</div>
+        <p style="font-size:0.85rem;line-height:1.5;color:var(--muted)">
+          <strong style="color:var(--text)">Main profile</strong> — real verified identity (ID + selfie).<br>
+          <strong style="color:var(--text)">Dating</strong> — real person only; badges show man / woman / trans; AI &amp; bots labelled.<br>
+          <strong style="color:var(--text)">18+</strong> — privacy names allowed.<br>
+          <strong style="color:var(--text)">Groups / learning / play</strong> — any username OK.<br>
+          <strong style="color:var(--text)">Anonymous status</strong> — optional paid; hides real name only, not the verification badge.<br>
+          <strong style="color:var(--text)">Flags</strong> — unverified = yellow flag available; money-begging or antisocial = red flag visible to others.
+        </p>
+      </div>
+
+      <div class="post">
         <div class="badge">Facebook</div>
         <div class="post-header">
           <img class="avatar-small" src="https://pbs.twimg.com/profile_images/2062934316317851648/UuOh2ngI.jpg" alt="Ergo">
@@ -920,7 +980,7 @@
       <div class="post">
         <div class="badge">Posts</div>
         <p style="font-size:0.9rem"><strong>Ergo Kalamees</strong> · shared prototype update</p>
-        <p style="font-size:0.85rem">Ergon Network live on GitHub Pages — Marketplace, Share (Olio-style), Poker, Live, Wallet, Insurance. ErgoScript first.</p>
+        <p style="font-size:0.85rem">Ergon Network live on GitHub Pages — Marketplace, Charity / Share (Olio-style), Poker, Live, Wallet, Insurance. ErgoScript first.</p>
         <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.5rem">
           <button class="secondary">👍 Like</button>
           <button class="secondary">💬 Comment</button>
