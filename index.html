@@ -51,7 +51,7 @@
       }
       nav.open { transform: translateX(0); }
       .nav-overlay.open { display: block; }
-      main { padding: 3.2rem 0.9rem 5.2rem; max-width: 100%; width: 100%; }
+      main { padding: 3.2rem 0.9rem 2rem; max-width: 100%; width: 100%; }
       .game-grid { grid-template-columns: 1fr; }
       .media { height: 200px; }
       nav a { padding: 0.7rem 0.9rem; font-size: 0.95rem; }
@@ -67,7 +67,7 @@
     .id-badge.ai { border-color: #3498db; color: #5dade2; }
 
     .bottom-nav {
-      display: none;
+      display: none !important; /* disabled - use menu + profile instead */
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
       background: rgba(8,8,12,0.94); backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
@@ -111,7 +111,7 @@
     }
     .create-grid button span { font-size: 1.45rem; }
     @media (max-width: 768px) {
-      .bottom-nav { display: flex; }
+      /* .bottom-nav disabled */
       main { padding-bottom: 5.5rem; }
       .menu-btn { display: block; } /* keep hamburger */
     }
@@ -125,6 +125,7 @@
     <div class="web4-badge">ErgoScript · Solana · Cardano · ICP</div>
     <a href="#" class="active" onclick="show('feed')">Home</a>
     <a href="#" onclick="show('market')">Marketplace</a>
+    <a href="#" onclick="show('taxi')">Taxi / Ride</a>
     <a href="#" onclick="show('share')">Charity / Share</a>
     <a href="#" onclick="show('wallet')">Wallet</a>
     <a href="#" onclick="show('bank')">Ergo Bank</a>
@@ -141,7 +142,7 @@
     <a href="#" onclick="show('ergobate')" style="color:#ff6b9d">Ergobate 18+</a>
     <a href="#" onclick="show('groups')">Groups</a>
     <a href="#" onclick="show('discover')">Discover</a>
-    <a href="#" onclick="show('create')">Create</a>
+    <a href="#" onclick="show('create')">＋ Create</a>
     <a href="#" onclick="show('profile')">Profile</a>
   </nav>
 
@@ -923,12 +924,20 @@
     </div>
 
     <div id="create" style="display:none">
-      <h2>Create</h2>
+      <h2>＋ Create</h2>
+      <p style="font-size:0.85rem;color:var(--muted);margin:0 0 0.8rem">Add a post, photo, video, go live, list something, or share surplus.</p>
       <div class="post">
-        <button class="primary">Post</button>
-        <button class="secondary" onclick="show('nft')">Mint & Auction NFT</button>
-        <button class="secondary" onclick="show('games')">Create Game</button>
-        <button class="secondary" onclick="show('ai')">AI Assist</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.55rem">
+          <button class="secondary" style="padding:0.9rem" onclick="alert('Open gallery')">🖼️ Photo</button>
+          <button class="secondary" style="padding:0.9rem" onclick="alert('Open camera')">📷 Camera</button>
+          <button class="secondary" style="padding:0.9rem" onclick="alert('Record video')">🎬 Video</button>
+          <button class="secondary" style="padding:0.9rem" onclick="show('live')">🔴 Live</button>
+          <button class="secondary" style="padding:0.9rem" onclick="show('reels')">▶️ Reel</button>
+          <button class="secondary" style="padding:0.9rem" onclick="show('market')">🛒 Sell</button>
+          <button class="secondary" style="padding:0.9rem" onclick="show('share')">🎁 Charity</button>
+          <button class="secondary" style="padding:0.9rem" onclick="show('nft')">✨ NFT</button>
+        </div>
+        <button class="primary" style="width:100%;margin-top:0.7rem">Post update</button>
       </div>
     </div>
 
@@ -957,6 +966,8 @@
           <button class="primary">Add friend</button>
           <button class="secondary">Message</button>
           <button class="secondary">Follow</button>
+          <button class="secondary" onclick="alert('Voice call')">📞 Call</button>
+          <button class="secondary" onclick="alert('Video call')">📹 Video</button>
           <button class="secondary" onclick="show('wallet')">Wallet</button>
         </div>
       </div>
@@ -1136,6 +1147,72 @@
       </div>
     </div>
 
+
+    <!-- Decentralized Taxi / Ride -->
+    <div id="taxi" style="display:none">
+      <h2>Taxi / Ride</h2>
+      <p style="font-size:0.85rem;color:var(--muted);margin:0 0 0.9rem">Decentralized rides for individuals — book like Uber, settle on Ergo. Drivers and riders peer-to-peer with optional escrow.</p>
+
+      <div class="post">
+        <div class="badge">Book a ride</div>
+        <label style="font-size:0.8rem;color:var(--muted)">Pickup</label>
+        <input type="text" placeholder="Current location or address" style="width:100%;padding:0.65rem 0.8rem;border-radius:12px;border:1px solid var(--border);background:#111;color:var(--text);margin:0.3rem 0 0.7rem;box-sizing:border-box">
+        <label style="font-size:0.8rem;color:var(--muted)">Destination</label>
+        <input type="text" placeholder="Where to?" style="width:100%;padding:0.65rem 0.8rem;border-radius:12px;border:1px solid var(--border);background:#111;color:var(--text);margin:0.3rem 0 0.7rem;box-sizing:border-box">
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.7rem">
+          <button class="secondary" style="flex:1">🚗 Standard</button>
+          <button class="secondary" style="flex:1">⚡ Express</button>
+          <button class="secondary" style="flex:1">♿ Accessible</button>
+        </div>
+        <p style="font-size:0.82rem;color:var(--muted)">Est. 4–7 min · ~0.8–1.4 ERG · Escrow optional</p>
+        <button class="primary" style="width:100%" onclick="alert('Ride request broadcast to nearby drivers (prototype)')">Request ride</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">How it works</div>
+        <p style="font-size:0.85rem;line-height:1.5;color:var(--muted)">
+          1. You request a ride → nearby verified drivers see it<br>
+          2. Driver accepts → optional ErgoScript escrow locks fare<br>
+          3. Trip completes → funds release to driver<br>
+          4. Both rate each other · reputation on-chain
+        </p>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:0.5rem">No corporate middleman taking 25–30%. Small network fee funds the platform.</p>
+      </div>
+
+      <div class="post">
+        <div class="badge">Nearby drivers (demo)</div>
+        <div class="post-header">
+          <div class="avatar-small"></div>
+          <div>
+            <strong>Alex D.</strong>
+            <span class="id-badge verified">✓</span>
+            <span class="id-badge">👨</span>
+            <br>
+            <span style="font-size:0.75rem;color:var(--muted)">2.1 km · 4.9 ★ · EV · 3 min</span>
+          </div>
+          <button class="primary" style="margin-left:auto;padding:0.4rem 0.8rem">Request</button>
+        </div>
+        <div class="post-header" style="margin-top:0.8rem">
+          <div class="avatar-small"></div>
+          <div>
+            <strong>Sam R.</strong>
+            <span class="id-badge verified">✓</span>
+            <span class="id-badge">👩</span>
+            <br>
+            <span style="font-size:0.75rem;color:var(--muted)">3.4 km · 4.8 ★ · Sedan · 6 min</span>
+          </div>
+          <button class="secondary" style="margin-left:auto;padding:0.4rem 0.8rem">Request</button>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="badge">Drive &amp; earn</div>
+        <p style="font-size:0.85rem;color:var(--muted)">Individuals can offer rides. Verify ID once, set availability, get paid in ERG or stable tokens. You keep most of the fare.</p>
+        <button class="primary">Become a driver</button>
+        <button class="secondary" onclick="show('wallet')">Payouts</button>
+      </div>
+    </div>
+
   </main>
 
   <script>
@@ -1223,6 +1300,7 @@
         <button type="button" onclick="show('market');toggleCreate()"><span>🛒</span>Sell</button>
         <button type="button" onclick="show('share');toggleCreate()"><span>🎁</span>Charity</button>
         <button type="button" onclick="show('nft');toggleCreate()"><span>✨</span>NFT</button>
+        <button type="button" onclick="show('taxi');toggleCreate()"><span>🚕</span>Ride</button>
       </div>
       <button type="button" class="secondary" style="width:100%;margin-top:0.9rem" onclick="toggleCreate()">Close</button>
     </div>
