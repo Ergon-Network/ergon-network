@@ -1325,6 +1325,67 @@
       </div>
     </div>
 
+
+    <div id="music" style="display:none">
+      <h2>Radio &amp; Music 🎶</h2>
+      <p style="font-size:0.85rem;color:var(--muted);margin:0 0 0.9rem">Listen, share links, and upload your own tracks. Tips in ERG optional.</p>
+
+      <div class="post">
+        <div class="badge">Radio</div>
+        <strong>Ergon Live Radio</strong>
+        <p style="font-size:0.85rem;color:var(--muted)">Community stream · ambient · talk · crypto shows (prototype player)</p>
+        <div style="display:flex;align-items:center;gap:0.7rem;margin:0.7rem 0;padding:0.7rem;background:#0a0a12;border-radius:12px;border:1px solid var(--border)">
+          <button class="primary" style="border-radius:50%;width:48px;height:48px;padding:0" onclick="alert('Play radio (prototype)')">▶</button>
+          <div style="flex:1">
+            <div style="font-size:0.9rem">Now playing · Community mix</div>
+            <div style="font-size:0.75rem;color:var(--muted)">Live · listeners demo</div>
+          </div>
+        </div>
+        <button class="secondary">Stations</button>
+        <button class="secondary">Schedule</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">Upload music</div>
+        <p style="font-size:0.85rem;color:var(--muted)">Upload your track or share a link. Keep rights clear — only post what you own or have permission to share.</p>
+        <label class="secondary" style="display:block;text-align:center;padding:0.75rem;cursor:pointer;border-radius:12px;margin:0.5rem 0">
+          🎵 Upload audio file
+          <input type="file" accept="audio/*" style="display:none" onchange="alert('File selected: ' + (this.files[0]&&this.files[0].name) + ' (prototype — not uploaded to server)')">
+        </label>
+        <input type="text" id="musicLink" placeholder="Or paste music link (YouTube, SoundCloud, Bandcamp…)" style="width:100%;padding:0.65rem 0.8rem;border-radius:12px;border:1px solid var(--border);background:#111;color:var(--text);margin:0.4rem 0;box-sizing:border-box">
+        <input type="text" id="musicTitle" placeholder="Track title / artist" style="width:100%;padding:0.65rem 0.8rem;border-radius:12px;border:1px solid var(--border);background:#111;color:var(--text);margin:0.4rem 0;box-sizing:border-box">
+        <button class="primary" onclick="submitMusic()">Share to Music feed</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">Shared links</div>
+        <div class="post-header">
+          <img class="avatar-small" src="https://pbs.twimg.com/profile_images/2062934316317851648/UuOh2ngI.jpg" alt="">
+          <div><strong>Ergo Kalamees</strong> <span class="handle">· demo</span></div>
+        </div>
+        <p style="font-size:0.9rem">Plasma ambient sketch — link placeholder for your upload.</p>
+        <a href="https://soundcloud.com" target="_blank" rel="noopener" class="secondary" style="display:inline-block;text-decoration:none;padding:0.4rem 0.8rem;border-radius:999px;border:1px solid #444;color:var(--text)">Open link</a>
+        <button class="secondary">Tip ERG</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">Opinions &amp; reviews</div>
+        <textarea id="musicOpinion" placeholder="Your opinion on a track, station, or album…" style="width:100%;min-height:70px;padding:0.65rem;border-radius:12px;border:1px solid var(--border);background:#111;color:var(--text);box-sizing:border-box"></textarea>
+        <button class="primary" style="margin-top:0.5rem" onclick="alert('Opinion posted (prototype)')">Post opinion</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">External radio</div>
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:0.5rem">Quick links (open outside app)</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+          <a class="secondary" style="text-decoration:none;padding:0.4rem 0.75rem;border-radius:999px;border:1px solid #444;color:var(--text)" href="https://www.radio.net" target="_blank" rel="noopener">Radio.net</a>
+          <a class="secondary" style="text-decoration:none;padding:0.4rem 0.75rem;border-radius:999px;border:1px solid #444;color:var(--text)" href="https://soundcloud.com" target="_blank" rel="noopener">SoundCloud</a>
+          <a class="secondary" style="text-decoration:none;padding:0.4rem 0.75rem;border-radius:999px;border:1px solid #444;color:var(--text)" href="https://bandcamp.com" target="_blank" rel="noopener">Bandcamp</a>
+          <a class="secondary" style="text-decoration:none;padding:0.4rem 0.75rem;border-radius:999px;border:1px solid #444;color:var(--text)" href="https://www.youtube.com" target="_blank" rel="noopener">YouTube Music</a>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <script>
@@ -1388,6 +1449,12 @@
 
     function toggleCall() {
       document.getElementById('callSheet').classList.toggle('open');
+    }
+    function submitMusic() {
+      const link = (document.getElementById('musicLink') || {}).value || '';
+      const title = (document.getElementById('musicTitle') || {}).value || '';
+      if (!link.trim() && !title.trim()) { alert('Add a link or title'); return; }
+      alert('Shared to Music feed (prototype):\n' + (title || 'Track') + '\n' + (link || 'file upload'));
     }
     function toggleCreate() {
       document.getElementById('createSheet').classList.toggle('open');
@@ -1528,6 +1595,7 @@
         <button type="button" onclick="show('messages');toggleCreate()"><span>💬</span>Message</button>
         <button type="button" onclick="show('wallet');toggleCreate()"><span>💳</span>Wallet</button>
         <button type="button" onclick="show('ergobate');toggleCreate()"><span>🔥</span>21+</button>
+        <button type="button" onclick="show('music');toggleCreate()"><span>🎶</span>Music</button>
       </div>
       <button type="button" class="secondary" style="width:100%;margin-top:0.9rem" onclick="toggleCreate()">Close</button>
     </div>
