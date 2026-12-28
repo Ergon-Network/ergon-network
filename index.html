@@ -115,6 +115,13 @@
       main { padding-bottom: 5.5rem; }
       .menu-btn { display: block; } /* keep hamburger */
     }
+
+    .lang-bar { display:flex; flex-wrap:wrap; gap:0.35rem; margin:0.5rem 0; }
+    .lang-bar button {
+      background:rgba(255,255,255,0.05); border:1px solid #333; color:var(--muted);
+      border-radius:999px; padding:0.3rem 0.65rem; font-size:0.75rem; cursor:pointer;
+    }
+    .lang-bar button.active { border-color:var(--accent); color:var(--accent2); background:rgba(255,140,0,0.12); }
   </style>
 </head>
 <body>
@@ -123,6 +130,17 @@
   <nav id="sideNav">
     <h1>Ergon</h1>
     <div class="web4-badge">ErgoScript · Solana · Cardano · ICP</div>
+    <div class="lang-bar" id="langBar">
+      <button type="button" class="active" data-lang="en" onclick="setLang('en')">🇬🇧 EN</button>
+      <button type="button" data-lang="es" onclick="setLang('es')">🇪🇸 ES</button>
+      <button type="button" data-lang="zh" onclick="setLang('zh')">🇨🇳 中文</button>
+      <button type="button" data-lang="et" onclick="setLang('et')">🇪🇪 ET</button>
+      <button type="button" data-lang="de" onclick="setLang('de')">🇩🇪 DE</button>
+      <button type="button" data-lang="fr" onclick="setLang('fr')">🇫🇷 FR</button>
+      <button type="button" data-lang="pt" onclick="setLang('pt')">🇧🇷 PT</button>
+      <button type="button" data-lang="ru" onclick="setLang('ru')">🇷🇺 RU</button>
+      <button type="button" data-lang="ja" onclick="setLang('ja')">🇯🇵 日本語</button>
+    </div>
     <a href="#" class="active" onclick="show('feed')">Home</a>
     <a href="#" onclick="show('market')">Marketplace</a>
     <a href="#" onclick="show('taxi')">Taxi / Ride</a>
@@ -1340,6 +1358,113 @@
     function toggleCreate() {
       document.getElementById('createSheet').classList.toggle('open');
     }
+
+    const I18N = {
+      en: {
+        home:'Home', market:'Marketplace', taxi:'Taxi / Ride', share:'Charity / Share',
+        wallet:'Wallet', bank:'Ergo Bank', insurance:'Insurance', ai:'Ergon AI', agent:'AI Agent',
+        games:'Games', nft:'NFT Auction', trade:'Trade / Invest', reels:'Reels', live:'Live',
+        messages:'Messages', dating:'Dating', ergobate:'Ergobate 18+', groups:'Groups',
+        discover:'Discover', education:'Education', create:'Create', profile:'Profile',
+        menu:'Menu', lang:'Language'
+      },
+      es: {
+        home:'Inicio', market:'Mercado', taxi:'Taxi / Viaje', share:'Caridad / Compartir',
+        wallet:'Billetera', bank:'Banco Ergo', insurance:'Seguros', ai:'Ergon IA', agent:'Agente IA',
+        games:'Juegos', nft:'Subasta NFT', trade:'Trading / Invertir', reels:'Reels', live:'En vivo',
+        messages:'Mensajes', dating:'Citas', ergobate:'Ergobate 18+', groups:'Grupos',
+        discover:'Descubrir', education:'Educación', create:'Crear', profile:'Perfil',
+        menu:'Menú', lang:'Idioma'
+      },
+      zh: {
+        home:'首页', market:'市场', taxi:'打车', share:'慈善 / 分享',
+        wallet:'钱包', bank:'Ergo 银行', insurance:'保险', ai:'Ergon AI', agent:'AI 代理',
+        games:'游戏', nft:'NFT 拍卖', trade:'交易 / 投资', reels:'短视频', live:'直播',
+        messages:'消息', dating:'约会', ergobate:'Ergobate 18+', groups:'群组',
+        discover:'发现', education:'教育', create:'创建', profile:'个人资料',
+        menu:'菜单', lang:'语言'
+      },
+      et: {
+        home:'Avaleht', market:'Turg', taxi:'Takso', share:'Heategevus / Jagamine',
+        wallet:'Rahakott', bank:'Ergo Pank', insurance:'Kindlustus', ai:'Ergon AI', agent:'AI agent',
+        games:'Mängud', nft:'NFT oksjon', trade:'Kauplemine', reels:'Reels', live:'Otse',
+        messages:'Sõnumid', dating:'Kohting', ergobate:'Ergobate 18+', groups:'Grupid',
+        discover:'Avasta', education:'Haridus', create:'Loo', profile:'Profiil',
+        menu:'Menüü', lang:'Keel'
+      },
+      de: {
+        home:'Start', market:'Marktplatz', taxi:'Taxi / Fahrt', share:'Charity / Teilen',
+        wallet:'Wallet', bank:'Ergo Bank', insurance:'Versicherung', ai:'Ergon KI', agent:'KI-Agent',
+        games:'Spiele', nft:'NFT-Auktion', trade:'Handel / Invest', reels:'Reels', live:'Live',
+        messages:'Nachrichten', dating:'Dating', ergobate:'Ergobate 18+', groups:'Gruppen',
+        discover:'Entdecken', education:'Bildung', create:'Erstellen', profile:'Profil',
+        menu:'Menü', lang:'Sprache'
+      },
+      fr: {
+        home:'Accueil', market:'Marché', taxi:'Taxi / Course', share:'Charité / Partage',
+        wallet:'Portefeuille', bank:'Banque Ergo', insurance:'Assurance', ai:'Ergon IA', agent:'Agent IA',
+        games:'Jeux', nft:'Enchères NFT', trade:'Trading', reels:'Reels', live:'Live',
+        messages:'Messages', dating:'Rencontres', ergobate:'Ergobate 18+', groups:'Groupes',
+        discover:'Découvrir', education:'Éducation', create:'Créer', profile:'Profil',
+        menu:'Menu', lang:'Langue'
+      },
+      pt: {
+        home:'Início', market:'Mercado', taxi:'Táxi', share:'Caridade / Partilha',
+        wallet:'Carteira', bank:'Banco Ergo', insurance:'Seguro', ai:'Ergon IA', agent:'Agente IA',
+        games:'Jogos', nft:'Leilão NFT', trade:'Trading', reels:'Reels', live:'Ao vivo',
+        messages:'Mensagens', dating:'Namoro', ergobate:'Ergobate 18+', groups:'Grupos',
+        discover:'Descobrir', education:'Educação', create:'Criar', profile:'Perfil',
+        menu:'Menu', lang:'Idioma'
+      },
+      ru: {
+        home:'Главная', market:'Маркет', taxi:'Такси', share:'Благотворительность',
+        wallet:'Кошелёк', bank:'Ergo Банк', insurance:'Страхование', ai:'Ergon ИИ', agent:'ИИ-агент',
+        games:'Игры', nft:'NFT-аукцион', trade:'Трейдинг', reels:'Reels', live:'Эфир',
+        messages:'Сообщения', dating:'Знакомства', ergobate:'Ergobate 18+', groups:'Группы',
+        discover:'Обзор', education:'Обучение', create:'Создать', profile:'Профиль',
+        menu:'Меню', lang:'Язык'
+      },
+      ja: {
+        home:'ホーム', market:'マーケット', taxi:'タクシー', share:'チャリティ',
+        wallet:'ウォレット', bank:'Ergo銀行', insurance:'保険', ai:'Ergon AI', agent:'AIエージェント',
+        games:'ゲーム', nft:'NFTオークション', trade:'取引', reels:'リール', live:'ライブ',
+        messages:'メッセージ', dating:'出会い', ergobate:'Ergobate 18+', groups:'グループ',
+        discover:'発見', education:'教育', create:'作成', profile:'プロフィール',
+        menu:'メニュー', lang:'言語'
+      }
+    };
+    const NAV_MAP = [
+      ['feed','home'],['market','market'],['taxi','taxi'],['share','share'],
+      ['wallet','wallet'],['bank','bank'],['insurance','insurance'],['ai','ai'],['agent','agent'],
+      ['games','games'],['nft','nft'],['trade','trade'],['reels','reels'],['live','live'],
+      ['messages','messages'],['dating','dating'],['ergobate','ergobate'],['groups','groups'],
+      ['discover','discover'],['education','education'],['create','create'],['profile','profile']
+    ];
+    function setLang(code) {
+      const pack = I18N[code] || I18N.en;
+      document.querySelectorAll('#langBar button').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-lang') === code);
+      });
+      NAV_MAP.forEach(([view, key]) => {
+        const a = document.querySelector(`#sideNav a[onclick*="show('${view}')"]`);
+        if (a && pack[key]) {
+          // keep emoji/special prefix for ergobate if any
+          const prev = a.textContent.trim();
+          if (view === 'ergobate') a.textContent = pack[key];
+          else a.textContent = pack[key];
+        }
+      });
+      const menuBtn = document.getElementById('menuBtn');
+      if (menuBtn) menuBtn.textContent = '☰ ' + (pack.menu || 'Menu');
+      try { localStorage.setItem('ergon_lang', code); } catch(e) {}
+    }
+    (function(){
+      try {
+        const saved = localStorage.getItem('ergon_lang');
+        if (saved && I18N[saved]) setTimeout(() => setLang(saved), 0);
+      } catch(e) {}
+    })();
+
   </script>
 
   <!-- Minimal bottom strip: + and Call only -->
