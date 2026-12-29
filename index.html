@@ -122,6 +122,26 @@
       border-radius:999px; padding:0.3rem 0.65rem; font-size:0.75rem; cursor:pointer;
     }
     .lang-bar button.active { border-color:var(--accent); color:var(--accent2); background:rgba(255,140,0,0.12); }
+
+    .sale-clock {
+      display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;
+      background: rgba(255, 60, 60, 0.12); border: 1px solid rgba(255, 80, 80, 0.4);
+      color: #ff8a8a; font-size: 0.78rem; font-weight: 600;
+      padding: 0.35rem 0.65rem; border-radius: 10px; margin: 0.4rem 0 0.5rem;
+    }
+    .sale-clock .t {
+      background: #1a1010; border-radius: 6px; padding: 0.15rem 0.4rem;
+      font-variant-numeric: tabular-nums; color: #fff; min-width: 1.6rem; text-align: center;
+    }
+    .deal-strip {
+      display: flex; gap: 0.6rem; overflow-x: auto; padding: 0.2rem 0 0.6rem;
+      -webkit-overflow-scrolling: touch;
+    }
+    .deal-chip {
+      flex: 0 0 auto; background: rgba(255,140,0,0.1); border: 1px solid rgba(255,140,0,0.35);
+      border-radius: 12px; padding: 0.55rem 0.75rem; font-size: 0.8rem; min-width: 140px;
+    }
+    .deal-chip strong { display: block; color: var(--accent2); font-size: 0.85rem; }
   </style>
 </head>
 <body>
@@ -317,15 +337,26 @@
           <span>All</span><span>Electronics</span><span>Home</span><span>Fashion</span><span>Food</span><span>Tools</span><span>Deals</span>
         </div>
       </div>
+
+      <div class="post" style="padding:0.75rem 1rem">
+        <div class="badge">Ending soon</div>
+        <div class="deal-strip">
+          <div class="deal-chip"><strong>Leather wallet</strong>6h left · 1.2 ERG</div>
+          <div class="deal-chip"><strong>Plant pots</strong>14h left · 0.4 ERG</div>
+          <div class="deal-chip"><strong>Headphones</strong>2d left · deal</div>
+        </div>
+        <p style="font-size:0.75rem;color:var(--muted);margin:0">Clocks count down live on this device — helps real listings move faster.</p>
+      </div>
       <div class="listing post">
-        <div class="badge">Amazon-style · Escrow · Ships UK</div>
+        <div class="badge">⚡ Flash sale · Escrow · Ships UK</div>
         <div class="post-header">
           <img class="avatar-small" src="https://i.pravatar.cc/80?img=12" alt="seller">
           <div><strong>Alex M.</strong> <span class="handle">@alexm · 4.9 ★ (128)</span></div>
         </div>
         <strong>Handmade leather wallet</strong>
         <div class="media" style="height:200px;background:url('https://images.unsplash.com/photo-1627123424574-724758594e93?w=600') center/cover"></div>
-        <div class="bid">1.2 ERG · ~£2.40</div>
+        <div class="sale-clock" data-ends="6h">⏰ Sale ends in <span class="t" data-h>05</span>:<span class="t" data-m>59</span>:<span class="t" data-s>59</span></div>
+        <div class="bid">1.2 ERG · ~£2.40 <span style="font-size:0.75rem;color:var(--muted);text-decoration:line-through;margin-left:0.35rem">1.8 ERG</span></div>
         <p style="font-size:0.8rem;color:var(--muted)">Free local pickup · Or ship 2–4 days · Return 14 days · Real goods only</p>
         <div class="pay-logos"><span>ERG</span><span class="visa">VISA</span><span class="mc">MC</span><span class="paypal">PayPal</span></div>
         <button class="primary">Add to cart</button>
@@ -333,9 +364,27 @@
         <button class="secondary">★ Save</button>
         <button class="secondary" onclick="show('wallet')">Wallet</button>
       </div>
+      
       <div class="listing post">
+        <div class="badge">🌿 Local · Limited stock</div>
+        <div class="post-header">
+          <img class="avatar-small" src="https://i.pravatar.cc/80?img=32" alt="seller">
+          <div><strong>Sam K.</strong> <span class="handle">@samk · 4.8 ★ (64)</span></div>
+        </div>
+        <strong>Plant cuttings &amp; small pots</strong>
+        <div class="media" style="height:200px;background:url('https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=600') center/cover"></div>
+        <div class="sale-clock" data-ends="14h">⏰ Offer ends in <span class="t" data-h>13</span>:<span class="t" data-m>59</span>:<span class="t" data-s>59</span></div>
+        <div class="bid">0.4 ERG · pickup</div>
+        <p style="font-size:0.8rem;color:var(--muted)">Local only · Also free cuttings on Charity / Share · Real plants only</p>
+        <div class="pay-logos"><span>ERG</span><span class="paypal">PayPal</span></div>
+        <button class="primary">Buy now</button>
+        <button class="secondary" onclick="show('share')">Free on Share</button>
+        <button class="secondary">★ Save</button>
+      </div>
+<div class="listing post">
         <div class="badge">Sponsored · Top rated</div>
         <strong>Noise-cancelling headphones</strong>
+        <div class="sale-clock" data-ends="48h">⏰ Deal ends in <span class="t" data-h>47</span>:<span class="t" data-m>59</span>:<span class="t" data-s>59</span></div>
         <div class="media" style="height:160px;background:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600') center/cover"></div>
         <div class="bid">8.5 ERG · 4.7 ★ (2.1k)</div>
         <p style="font-size:0.8rem;color:var(--muted)">In stock · Ships tomorrow · Escrow held until delivery confirmed</p>
@@ -1813,6 +1862,35 @@
         if (saved && I18N[saved]) setTimeout(() => setLang(saved), 0);
       } catch(e) {}
     })();
+
+
+    function tickSaleClocks() {
+      document.querySelectorAll('.sale-clock[data-ends]').forEach(el => {
+        if (!el._end) {
+          const raw = el.getAttribute('data-ends') || '6h';
+          let ms = 6 * 3600 * 1000;
+          const m = raw.match(/(\d+)\s*h/i);
+          if (m) ms = parseInt(m[1], 10) * 3600 * 1000;
+          const d = raw.match(/(\d+)\s*d/i);
+          if (d) ms = parseInt(d[1], 10) * 24 * 3600 * 1000;
+          el._end = Date.now() + ms;
+        }
+        let left = Math.max(0, el._end - Date.now());
+        const h = Math.floor(left / 3600000);
+        const m = Math.floor((left % 3600000) / 60000);
+        const s = Math.floor((left % 60000) / 1000);
+        const pad = n => String(n).padStart(2, '0');
+        const th = el.querySelector('[data-h]');
+        const tm = el.querySelector('[data-m]');
+        const ts = el.querySelector('[data-s]');
+        if (th) th.textContent = pad(h);
+        if (tm) tm.textContent = pad(m);
+        if (ts) ts.textContent = pad(s);
+        if (left <= 0) el.innerHTML = '⏰ Sale ended';
+      });
+    }
+    setInterval(tickSaleClocks, 1000);
+    setTimeout(tickSaleClocks, 100);
 
   </script>
 
