@@ -147,6 +147,7 @@
     <a href="#" onclick="show('share')">Charity / Share</a>
     <a href="#" onclick="show('wallet')">Wallet</a>
     <a href="#" onclick="show('bank')">Ergo Bank</a>
+    <a href="#" onclick="show('lend')">Lend & Donate</a>
     <a href="#" onclick="show('insurance')">Insurance</a>
     <a href="#" onclick="show('ai')">Ergon AI</a>
     <a href="#" onclick="show('agent')">AI Agent</a>
@@ -215,7 +216,7 @@
         <div class="post-header">
           <img class="avatar-small" src="https://pbs.twimg.com/profile_images/2062934316317851648/UuOh2ngI.jpg" alt="Ergo Kalamees">
           <div>
-            <strong>Ergo Kalamees</strong>
+            <strong>Ergo Kalamees</strong> <span class="id-badge" style="border-color:var(--accent);color:var(--accent2)">🧬 Plasmanaut</span>
             <span class="handle">@ergo_kalamees · just now</span>
           </div>
         </div>
@@ -561,6 +562,20 @@
     <div id="groups" style="display:none">
       <h2>Groups</h2>
       <p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.8rem">Learning &amp; play groups can use any username. Main profile stays real. Optional anonymous mode hides real name only.</p>
+      <div class="post" style="border-color:rgba(255,140,0,0.4)">
+        <div class="badge">🧬 Plasmanauts HQ</div>
+        <strong>Activate Omnia Nexus Ergo Network</strong>
+        <p style="font-size:0.85rem;color:var(--muted);line-height:1.5">
+          Social · lives · videos · marketplace · marketing · multi-chain build · AI agents.
+          Contribution turns Ergon Network into a living Omnia Nexus. NFTs optional; work is the door.
+        </p>
+        <p style="font-size:0.8rem;color:var(--muted)">Sister paths: Ergonauts (chain) · Sigmanauts (value)</p>
+        <button class="primary" onclick="alert('Joined Plasmanauts HQ (prototype)')">Join HQ</button>
+        <button class="secondary" onclick="show('profile')">Badge checklist</button>
+        <button class="secondary" onclick="show('live')">Go live</button>
+        <button class="secondary" onclick="show('market')">Marketplace</button>
+        <button class="secondary" onclick="show('agent')">AI</button>
+      </div>
       <div class="post">
         <strong>Ergo Builders</strong>
         <span class="id-badge verified">✓</span>
@@ -910,6 +925,22 @@
       </div>
 
       <div class="post">
+        
+      <div class="post">
+        <div class="badge">One network · three paths</div>
+        <p style="font-size:0.88rem;line-height:1.55">
+          <strong style="color:var(--accent2)">Ergonauts</strong> — Ergo chain, privacy, security, ErgoScript<br>
+          <strong style="color:var(--accent2)">Sigmanauts</strong> — stable value, SigUSD, DeFi money layer<br>
+          <strong style="color:var(--accent)">Plasmanauts</strong> — bring <em>Omnia Nexus Ergo Network</em> alive
+        </p>
+        <p style="font-size:0.84rem;color:var(--muted);line-height:1.5;margin-top:0.5rem">
+          Plasmanauts ship social, lives, video, marketplace, marketing, multi-chain development, and AI —
+          so the vision is lived, not only written. NFTs can mark commitment; contribution is the door.
+        </p>
+        <button class="primary" onclick="show('groups')">Plasmanauts HQ</button>
+        <button class="secondary" onclick="show('profile')">Get the badge</button>
+      </div>
+
         <div class="badge">Community</div>
         <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.6rem">Official and related places to follow the project and Ergo.</p>
         <div style="display:flex;flex-direction:column;gap:0.45rem">
@@ -1045,6 +1076,31 @@
 
 
       <div class="post">
+        
+      <div class="post" style="border-color:rgba(255,140,0,0.35)">
+        <div class="badge">🧬 Plasmanaut</div>
+        <p style="font-size:0.88rem;line-height:1.5">
+          <strong>Plasmanauts bring Omnia Nexus Ergo Network alive</strong> — not only NFTs.
+          Contribute across social, media, market, marketing, other-chain development, and AI.
+        </p>
+        <p style="font-size:0.82rem;color:var(--muted);margin:0.5rem 0 0.3rem">Become a Plasmanaut — checklist</p>
+        <ul style="font-size:0.84rem;color:var(--muted);line-height:1.55;margin:0;padding-left:1.2rem">
+          <li>Post or go live (social / video)</li>
+          <li>Help marketplace or Charity / Share</li>
+          <li>One Shout, Education, or marketing push</li>
+          <li>Build or document on Ergo or another chain</li>
+          <li>Ship or run an AI agent / prompt pack</li>
+          <li>Optional: hold Genesis / Plasma NFT as artifact</li>
+        </ul>
+        <div style="margin-top:0.7rem;display:flex;flex-wrap:wrap;gap:0.4rem">
+          <button class="primary" onclick="alert('Plasmanaut badge claimed (prototype)')">Claim badge</button>
+          <button class="secondary" onclick="show('groups')">HQ</button>
+          <button class="secondary" onclick="show('nft')">Genesis NFT</button>
+          <button class="secondary" onclick="show('cameo')">One Shout</button>
+          <button class="secondary" onclick="show('agent')">AI Agent</button>
+        </div>
+      </div>
+
         <div class="badge">Build · Inspiration</div>
         <div class="post-header">
           <img class="avatar-small" src="https://pbs.twimg.com/profile_images/1683325380441128960/yRsRRjGO_400x400.jpg" alt="Elon"
@@ -1488,6 +1544,96 @@
         <button class="secondary" onclick="show('profile')">My tier</button>
       </div>
     </div>
+
+    <div id="lend" style="display:none">
+      <h2>Lend &amp; Donate</h2>
+      <p style="font-size:0.85rem;color:var(--muted);margin:0 0 0.9rem">
+        Ergo-native lending and community donations first. Fiat rails (PayPal, cards) and major coins sit on top so anyone can fund or give without leaving the app.
+      </p>
+
+      <div class="post">
+        <div class="badge">Ergo lending (research-backed)</div>
+        <p style="font-size:0.85rem;line-height:1.5;color:var(--muted)">
+          On Ergo today, lending is small but real:
+          <strong>duckpools</strong> (main lending TVL) and <strong>SigmaFi</strong>.
+          Stable value often routes through <strong>SigmaUSD (SigUSD)</strong> / reserve design, not a bank account.
+          This screen is the product shell — contracts stay ErgoScript / audited protocols.
+        </p>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.5rem">
+          <button class="primary" onclick="alert('Supply ERG / SigUSD to pool (prototype)')">Supply</button>
+          <button class="secondary" onclick="alert('Borrow against collateral (prototype)')">Borrow</button>
+          <button class="secondary" onclick="alert('Repay loan (prototype)')">Repay</button>
+          <button class="secondary" onclick="show('wallet')">Wallet</button>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:0.6rem">Demo rates only · not financial advice · check live TVL before mainnet use</p>
+      </div>
+
+      <div class="post">
+        <div class="badge">Donate</div>
+        <p style="font-size:0.85rem;color:var(--muted)">Support creators, charity listings, or network development. Transparent memo · optional public thank-you.</p>
+        <input type="text" placeholder="Amount" style="width:100%;padding:0.6rem 0.8rem;border-radius:12px;border:1px solid var(--border);background:#111;color:var(--text);margin:0.4rem 0;box-sizing:border-box">
+        <input type="text" placeholder="Memo (optional)" style="width:100%;padding:0.6rem 0.8rem;border-radius:12px;border:1px solid var(--border);background:#111;color:var(--text);margin:0.4rem 0;box-sizing:border-box">
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin:0.5rem 0">
+          <button class="secondary">ERG</button>
+          <button class="secondary">SigUSD</button>
+          <button class="secondary">rsBTC</button>
+          <button class="secondary">ETH</button>
+          <button class="secondary">ADA</button>
+          <button class="secondary">USDT</button>
+        </div>
+        <button class="primary" onclick="alert('Donation recorded (prototype)')">Send donation</button>
+        <button class="secondary" onclick="show('share')">Charity / Share</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">Pay with · crypto</div>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem">
+          Native and bridged value that fits the multi-chain vision (Ergo settlement where it matters; Rosen-style bridges for BTC &amp; others).
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem">
+          <button class="secondary">🪙 ERG</button>
+          <button class="secondary">💵 SigUSD</button>
+          <button class="secondary">₿ BTC / rsBTC</button>
+          <button class="secondary">◆ ETH</button>
+          <button class="secondary">₳ ADA</button>
+          <button class="secondary">₮ USDT / USDC</button>
+          <button class="secondary">◎ SOL</button>
+          <button class="secondary">✕ XRP</button>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:0.55rem">
+          <strong>XRP</strong> is listed as an optional payments rail (fast settlement culture), not as an Ergo security root.
+          High-value locks and complex rules still prefer ErgoScript. Bridged assets settle when the bridge path is live.
+        </p>
+      </div>
+
+      <div class="post">
+        <div class="badge">Pay with · fiat</div>
+        <p style="font-size:0.85rem;color:var(--muted)">For people who are not in crypto yet. Card / PayPal can fund wallet balance or a donation; conversion partner handles KYC where required.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin:0.5rem 0">
+          <button class="primary" onclick="alert('PayPal checkout (prototype)')">PayPal</button>
+          <button class="secondary" onclick="alert('Visa (prototype)')">Visa</button>
+          <button class="secondary" onclick="alert('Mastercard (prototype)')">Mastercard</button>
+          <button class="secondary" onclick="alert('Apple Pay (prototype)')">Apple Pay</button>
+          <button class="secondary" onclick="alert('Google Pay (prototype)')">Google Pay</button>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted)">Fiat is an on-ramp, not a replacement for self-custody.</p>
+      </div>
+
+      <div class="post">
+        <div class="badge">Why this mix</div>
+        <p style="font-size:0.85rem;line-height:1.5;color:var(--muted)">
+          • <strong>ERG + SigUSD</strong> — home-base value on Ergo<br>
+          • <strong>Lending pools</strong> — duckpools / SigmaFi-style supply &amp; borrow<br>
+          • <strong>BTC / ETH / ADA</strong> — realistic bridge &amp; liquidity paths (e.g. Rosen direction)<br>
+          • <strong>PayPal &amp; cards</strong> — open the door for non-crypto users<br>
+          • <strong>XRP</strong> — optional speed rail for payments UX, never the contract authority
+        </p>
+        <button class="secondary" onclick="show('bank')">Ergo Bank</button>
+        <button class="secondary" onclick="show('trade')">Trade</button>
+        <button class="secondary" onclick="show('discover')">Architecture</button>
+      </div>
+    </div>
+
   </main>
 
   <script>
@@ -1699,6 +1845,7 @@
         <button type="button" onclick="show('ergobate');toggleCreate()"><span>🔥</span>21+</button>
         <button type="button" onclick="show('music');toggleCreate()"><span>🎶</span>Music</button>
         <button type="button" onclick="show('cameo');toggleCreate()"><span>🎥</span>One Shout</button>
+        <button type="button" onclick="show('lend');toggleCreate()"><span>🪙</span>Lend / Donate</button>
       </div>
       <button type="button" class="secondary" style="width:100%;margin-top:0.9rem" onclick="toggleCreate()">Close</button>
     </div>
