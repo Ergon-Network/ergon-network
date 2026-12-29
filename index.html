@@ -195,6 +195,21 @@
       width: 36px; height: 36px; border-radius: 50%; border: 2px solid #444; cursor: pointer; padding: 0;
     }
     .theme-swatches button.active { border-color: #fff; box-shadow: 0 0 0 2px var(--accent); }
+
+    .chain-bar { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.4rem 0 0.6rem; }
+    .chain-pill {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      font-size: 0.72rem; padding: 0.28rem 0.55rem; border-radius: 999px;
+      border: 1px solid #444; background: rgba(0,0,0,0.35); color: var(--text);
+      text-decoration: none; cursor: pointer;
+    }
+    .chain-pill:hover { border-color: var(--accent); color: var(--accent2); }
+    .chain-pill.erg { border-color: #6e975e; color: #a3d977; }
+    .chain-pill.sol { border-color: #14f195; color: #14f195; }
+    .chain-pill.ada { border-color: #5b8def; color: #93c5fd; }
+    .chain-pill.eth { border-color: #627eea; color: #a5b4fc; }
+    .chain-pill.icp { border-color: #af00ff; color: #e9b3ff; }
+    .chain-pill.btc { border-color: #f7931a; color: #f7931a; }
   </style>
 </head>
 <body>
@@ -202,7 +217,15 @@
   <div class="nav-overlay" id="navOverlay" onclick="toggleNav()"></div>
   <nav id="sideNav">
     <h1>Ergon</h1>
-    <div class="web4-badge">ErgoScript · Solana · Cardano · ICP</div>
+    <div class="web4-badge">Multi-chain · Ergo root</div>
+    <div class="chain-bar" style="padding:0 0.2rem 0.5rem">
+      <a class="chain-pill erg" href="https://ergoplatform.org" target="_blank" rel="noopener">Ergo</a>
+      <a class="chain-pill sol" href="https://solana.com" target="_blank" rel="noopener">Solana</a>
+      <a class="chain-pill ada" href="https://cardano.org" target="_blank" rel="noopener">Cardano</a>
+      <a class="chain-pill eth" href="https://ethereum.org" target="_blank" rel="noopener">ETH / L2</a>
+      <a class="chain-pill icp" href="https://internetcomputer.org" target="_blank" rel="noopener">ICP</a>
+      <a class="chain-pill btc" href="https://bitcoin.org" target="_blank" rel="noopener">BTC</a>
+    </div>
     <div class="lang-bar" id="langBar">
       <button type="button" class="active" data-lang="en" onclick="setLang('en')">🇬🇧 EN</button>
       <button type="button" data-lang="es" onclick="setLang('es')">🇪🇸 ES</button>
@@ -214,33 +237,38 @@
       <button type="button" data-lang="ru" onclick="setLang('ru')">🇷🇺 RU</button>
       <button type="button" data-lang="ja" onclick="setLang('ja')">🇯🇵 日本語</button>
     </div>
-    <a href="#" class="active" onclick="show('feed')">Home</a>
-    <a href="#" onclick="show('market')">Marketplace</a>
-    <a href="#" onclick="show('taxi')">Taxi / Ride</a>
-    <a href="#" onclick="show('share')">Charity / Share</a>
-    <a href="#" onclick="show('wallet')">Wallet</a>
-    <a href="#" onclick="show('plans')">Plans</a>
-    <a href="#" onclick="show('bank')">Ergo Bank</a>
-    <a href="#" onclick="show('lend')">Lend & Donate</a>
-    <a href="#" onclick="show('insurance')">Insurance</a>
-    <a href="#" onclick="show('ai')">Ergon AI</a>
-    <a href="#" onclick="show('agent')">AI Agent</a>
-    <a href="#" onclick="show('games')">Games</a>
-    <a href="#" onclick="show('nft')">NFT Auction</a>
-    <a href="#" onclick="show('cameo')">One Shout</a>
-    <a href="#" onclick="show('trade')">Trade / Invest</a>
-    <a href="#" onclick="show('reels')">Reels</a>
-    <a href="#" onclick="show('live')">Live</a>
-    <a href="#" onclick="show('messages')">Messages</a>
-    <a href="#" onclick="show('dating')">Dating</a>
+    <a href="#" class="active" onclick="show('feed')">🏠 Home</a>
+    <a href="#" onclick="show('market')">🛒 Marketplace</a>
+    <a href="#" onclick="show('taxi')">🚕 Taxi / Ride</a>
+    <a href="#" onclick="show('share')">🎁 Charity / Share</a>
+    <a href="#" onclick="show('wallet')">💳 Wallet</a>
+    <a href="#" onclick="show('plans')">⭐ Plans</a>
+    <a href="#" onclick="show('bank')">🏦 Ergo Bank</a>
+    <a href="#" onclick="show('lend')">🪙 Lend & Donate</a>
+    <a href="#" onclick="show('insurance')">🛡️ Insurance</a>
+    <a href="#" onclick="show('ai')">🤖 Ergon AI</a>
+    <a href="#" onclick="show('agent')">🤖 AI Agent</a>
+    <a href="#" onclick="show('games')">🎮 Games</a>
+    <a href="#" onclick="show('nft')">✨ NFT Auction</a>
+    <a href="#" onclick="show('cameo')">🎥 One Shout</a>
+    <a href="#" onclick="show('trade')">📈 Trade / Invest</a>
+    <a href="#" onclick="show('reels')">▶️ Reels</a>
+    <a href="#" onclick="show('live')">🔴 Live</a>
+    <a href="#" onclick="show('messages')">💬 Messages</a>
+    <a href="#" onclick="show('dating')">💜 Dating</a>
     <a href="#" onclick="show('ergobate')" style="color:#ff6b9d">Ergobate 21+ 🌍</a>
-    <a href="#" onclick="show('groups')">Groups</a>
-    <a href="#" onclick="show('faith')">Faith &amp; Spirit</a>
-    <a href="#" onclick="show('discover')">Discover</a>
-    <a href="#" onclick="show('education')">Education</a>
-    <a href="#" onclick="show('music')">Radio & Music 🎶</a>
-    <a href="#" onclick="show('create')">＋ Create</a>
-    <a href="#" onclick="show('profile')">Profile</a>
+    <a href="#" onclick="show('groups')">👥 Groups</a>
+    <a href="#" onclick="show('faith')">✨ Faith &amp; Spirit</a>
+    <a href="#" onclick="show('discover')">🧭 Discover</a>
+    <a href="#" onclick="show('education')">📚 Education</a>
+    <a href="#" onclick="show('music')">🎶 Radio & Music 🎶</a>
+    <a href="#" onclick="show('create')">➕ Create</a>
+    <a href="#" onclick="show('profile')">👤 Profile</a>
+    <a href="#" onclick="show('sponsors')">🤝 Sponsors</a>
+    <a href="#" onclick="show('safety')">📋 Safety rules</a>
+    <a href="#" onclick="show('help')">❓ Ask &amp; Help</a>
+    <a href="#" onclick="show('contact')">📫 Contact</a>
+    <a href="#" onclick="show('devhub')">🛠️ Dev &amp; Marketing</a>
     <a href="#" onclick="show('settings')">🔧 Settings</a>
   </nav>
 
@@ -254,6 +282,16 @@
         <strong>Cardano</strong> — eUTXO peer for formal patterns and interoperability.<br>
         <strong>ICP</strong> — decentralized cloud for frontend and AI agents.<br>
         High-value outcomes settle back under ErgoScript.</p>
+        <div class="chain-bar">
+          <a class="chain-pill erg" href="https://ergoplatform.org" target="_blank" rel="noopener">ergoplatform.org</a>
+          <a class="chain-pill sol" href="https://solana.com" target="_blank" rel="noopener">solana.com</a>
+          <a class="chain-pill ada" href="https://cardano.org" target="_blank" rel="noopener">cardano.org</a>
+          <a class="chain-pill eth" href="https://ethereum.org" target="_blank" rel="noopener">ethereum.org</a>
+          <a class="chain-pill icp" href="https://internetcomputer.org" target="_blank" rel="noopener">internetcomputer.org</a>
+          <a class="chain-pill btc" href="https://bitcoin.org" target="_blank" rel="noopener">bitcoin.org</a>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted)">Rosen-style bridges for BTC &amp; others when live · settlements prefer ErgoScript</p>
+
       </div>
 
       <div class="post">
@@ -546,7 +584,7 @@
       <div class="post" style="padding:0.7rem 1rem">
         <input type="search" placeholder="Search products, brands, categories…" style="width:100%;padding:0.55rem 0.8rem;border-radius:10px;border:1px solid var(--border);background:#111;color:var(--text)">
         <div class="pay-logos" style="margin-top:0.6rem">
-          <span>All</span><span>Electronics</span><span>Home</span><span>Fashion</span><span>Ergo merch</span><span>Boxing</span><span>Ergonomic</span><span>Food</span><span>Tools</span><span>Deals</span>
+          <span>All</span><span>Electronics</span><span>Home</span><span>Fashion</span><span>Ergo merch</span><span>Sports gear</span><span>Ergonomic</span><span>Food</span><span>Tools</span><span>Deals</span>
         </div>
       </div>
 
@@ -555,7 +593,7 @@
         <div class="deal-strip">
           <div class="deal-chip"><strong>Leather wallet</strong>6h · 1.2 ERG</div>
           <div class="deal-chip"><strong>Ergo tee</strong>36h · 2.5 ERG</div>
-          <div class="deal-chip"><strong>Boxing gloves</strong>20h · 8 ERG</div>
+          <div class="deal-chip"><strong>Training gloves</strong>20h · 8 ERG</div>
           <div class="deal-chip"><strong>Lumbar kit</strong>28h · 4.8 ERG</div>
           <div class="deal-chip"><strong>Plants</strong>14h · 0.4 ERG</div>
         </div>
@@ -657,7 +695,7 @@
       </div>
 
       <div class="listing post">
-        <div class="badge">🥊 Boxing · Training</div>
+        <div class="badge">🏅 Sports gear · Training</div>
         <div class="post-header">
           <img class="avatar-small" src="https://i.pravatar.cc/80?img=52" alt="">
           <div><strong>Ring Ready</strong> <span class="handle">· 4.8 ★ (89)</span></div>
@@ -673,7 +711,7 @@
       </div>
 
       <div class="listing post">
-        <div class="badge">🥊</div>
+        <div class="badge">🏅 Sports</div>
         <strong>Jump rope + focus pads</strong>
         <div class="media" style="height:160px;background:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600') center/cover"></div>
         <div class="bid">3.2 ERG</div>
@@ -720,6 +758,12 @@
 
     <div id="nft" style="display:none">
       <h2>NFT Auction</h2>
+      <div class="chain-bar" data-id="chains-nft">
+        <span class="chain-pill erg">Ergo</span>
+        <span class="chain-pill sol">Solana</span>
+        <span class="chain-pill eth">L2</span>
+        <span class="chain-pill icp">ICP</span>
+      </div>
 
       <div class="nft-card">
         <div class="badge">Featured · Genesis #001</div>
@@ -942,6 +986,18 @@
         <p style="font-size:0.85rem;color:var(--muted)">One link to Christian, Jewish, Muslim, Hindu, Buddhist, Spiritual, Lightworker, Starseed, and more communities.</p>
         <button class="primary" onclick="show('faith')">Open all communities</button>
       </div>
+
+      <div class="post">
+        <div class="badge">🏅 Sports groups</div>
+        <strong>Training · teams · local meetups</strong>
+        <p style="font-size:0.85rem;color:var(--muted);line-height:1.5">
+          Boxing, running, gym, football, martial arts, and more. Find partners, share gear listings, post sessions.
+          Main profile stays real; sports nicknames OK inside the group.
+        </p>
+        <button class="primary" onclick="alert('Joined Sports (prototype)')">Join Sports</button>
+        <button class="secondary" onclick="show('market')">Sports gear market</button>
+        <button class="secondary" onclick="show('live')">Live training</button>
+      </div>
       <div class="post">
         <strong>Ergo Builders</strong>
         <span class="id-badge verified">✓</span>
@@ -1027,6 +1083,15 @@
         <div id="trade" style="display:none">
       <h2>Ergo Trader</h2>
       <p style="font-size:0.85rem;color:var(--muted);margin:0 0 0.8rem">Crypto · Forex · Stocks · Commodities · Indices. Demo charts &amp; tickets — not live brokerage. Fees in production help run the network.</p>
+      <div class="chain-bar">
+        <span class="chain-pill erg">ERG pairs</span>
+        <span class="chain-pill btc">BTC</span>
+        <span class="chain-pill eth">ETH</span>
+        <span class="chain-pill sol">SOL</span>
+        <span class="chain-pill ada">ADA</span>
+        <span class="chain-pill icp">ICP</span>
+      </div>
+
 
       <div class="post" style="padding:0.7rem">
         <div class="badge">Markets</div>
@@ -1280,6 +1345,12 @@
     <!-- Ergon AI (with Amazon Ergo option) -->
         <div id="ai" style="display:none">
       <h2>Ergon AI</h2>
+      <div class="chain-bar" data-id="chains-ai">
+        <span class="chain-pill erg">Ergo</span>
+        <span class="chain-pill sol">Solana</span>
+        <span class="chain-pill eth">L2</span>
+        <span class="chain-pill icp">ICP</span>
+      </div>
       <p style="font-size:0.85rem;color:var(--muted);margin:0 0 0.8rem">
         Creative and builder tools in one place. Outputs are local/prototype until you export.
         High-value or on-chain actions still need your approval — ErgoScript stays the rule layer.
@@ -1869,6 +1940,12 @@
 
         <div id="cameo" style="display:none">
       <h2>One Shout</h2>
+      <div class="chain-bar" data-id="chains-cameo">
+        <span class="chain-pill erg">Ergo</span>
+        <span class="chain-pill sol">Solana</span>
+        <span class="chain-pill eth">L2</span>
+        <span class="chain-pill icp">ICP</span>
+      </div>
       <p style="font-size:0.85rem;color:var(--muted);margin:0 0 0.5rem">
         Personalized video from people building on <strong>Ergo</strong> and around <strong>Omnia Nexus Ergo Network</strong> — one network, one shout.
       </p>
@@ -1968,9 +2045,19 @@
 
     <div id="lend" style="display:none">
       <h2>Lend &amp; Donate</h2>
-      <p style="font-size:0.85rem;color:var(--muted);margin:0 0 0.9rem">
+      <p style="font-size:0.85rem;color:var(--muted);margin:0 0 0.5rem">
         Ergo-native lending and community donations first. Fiat rails (PayPal, cards) and major coins sit on top so anyone can fund or give without leaving the app.
       </p>
+      <div class="chain-bar">
+        <span class="chain-pill erg">Ergo pools</span>
+        <span class="chain-pill btc">BTC / rsBTC</span>
+        <span class="chain-pill eth">ETH / L2</span>
+        <span class="chain-pill ada">ADA</span>
+        <span class="chain-pill sol">SOL</span>
+        <span class="chain-pill icp">ICP</span>
+      </div>
+      <p style="font-size:0.75rem;color:var(--muted);margin:0 0 0.9rem">Cross-chain donate rails · settlement preference: ErgoScript</p>
+
 
       <div class="post">
         <div class="badge">Ergo lending (research-backed)</div>
@@ -2313,6 +2400,15 @@
         <div class="settings-row"><label>Testnet mode</label><input type="checkbox" id="testnet" onchange="saveSettings()"></div>
         <button class="secondary" onclick="show('wallet')">Open wallet</button>
         <button class="secondary" onclick="show('plans')">Plans</button>
+        <p style="font-size:0.82rem;color:var(--muted);margin:0.6rem 0 0.3rem">Linked chains</p>
+        <div class="chain-bar">
+          <a class="chain-pill erg" href="https://ergoplatform.org" target="_blank" rel="noopener">Ergo</a>
+          <a class="chain-pill sol" href="https://solana.com" target="_blank" rel="noopener">Solana</a>
+          <a class="chain-pill ada" href="https://cardano.org" target="_blank" rel="noopener">Cardano</a>
+          <a class="chain-pill eth" href="https://ethereum.org" target="_blank" rel="noopener">Ethereum</a>
+          <a class="chain-pill icp" href="https://internetcomputer.org" target="_blank" rel="noopener">ICP</a>
+          <a class="chain-pill btc" href="https://bitcoin.org" target="_blank" rel="noopener">Bitcoin</a>
+        </div>
       </div>
 
       <div class="post">
@@ -2320,6 +2416,142 @@
         <button class="secondary" onclick="localStorage.removeItem('ergon_settings');alert('Settings cleared');location.reload()">Reset settings</button>
         <button class="secondary" onclick="alert('Export (prototype)')">Export preferences</button>
         <button class="secondary" onclick="show('profile')">Profile</button>
+      </div>
+    </div>
+
+
+    <div id="sponsors" style="display:none">
+      <h2>🤝 Sponsors &amp; Supporters</h2>
+      <p style="font-size:0.85rem;color:var(--muted);margin:0 0 0.9rem">Brands, node operators, and individuals who support Omnia Nexus Ergo Network. Demo list for the prototype.</p>
+      <div class="post">
+        <div class="badge">Sponsor slots</div>
+        <strong>Become a sponsor</strong>
+        <p style="font-size:0.85rem;color:var(--muted)">Logo on Discover, feed placement, or education underwriting. Transparent terms — no hidden control of the chain layer.</p>
+        <button class="primary" onclick="alert('Sponsor inquiry (prototype)')">Apply</button>
+        <button class="secondary" onclick="show('contact')">Contact</button>
+      </div>
+      <div class="post">
+        <div class="badge">Supporters</div>
+        <p style="font-size:0.88rem;line-height:1.55;color:var(--muted)">
+          • Early Plasmanauts &amp; testers<br>
+          • Ergo community builders &amp; educators<br>
+          • Open-source contributors<br>
+          • Local real-goods sellers on Marketplace
+        </p>
+        <button class="secondary" onclick="show('lend')">Donate</button>
+        <button class="secondary" onclick="show('plans')">Plans</button>
+      </div>
+    </div>
+
+    <div id="safety" style="display:none">
+      <h2>📋 Safety rules</h2>
+      <div class="post">
+        <div class="badge">Core</div>
+        <p style="font-size:0.88rem;line-height:1.55;color:var(--muted)">
+          1. No scams, phishing, or “send ERG for guaranteed return”.<br>
+          2. No underage users in 21+ areas · main dating = real verified people.<br>
+          3. No hate, threats, or doxxing.<br>
+          4. AI and bots must be labelled — never pose as humans in dating.<br>
+          5. Only list real goods / real services you can deliver.<br>
+          6. Report → review. Repeat harm → restriction.
+        </p>
+      </div>
+      <div class="post">
+        <div class="badge">Money</div>
+        <p style="font-size:0.88rem;color:var(--muted);line-height:1.5">Use escrow when unsure. Self-custody is your responsibility. Prototype fees are illustrative.</p>
+        <button class="secondary" onclick="show('wallet')">Wallet safety</button>
+        <button class="secondary" onclick="show('education')">Education</button>
+      </div>
+      <div class="post">
+        <button class="primary" onclick="show('contact')">Report a problem</button>
+        <button class="secondary" onclick="show('help')">Ask &amp; Help</button>
+      </div>
+    </div>
+
+    <div id="help" style="display:none">
+      <h2>❓ Ask &amp; Help</h2>
+      <div class="post">
+        <div class="badge">FAQ</div>
+        <p style="font-size:0.88rem;line-height:1.55;color:var(--muted)">
+          <strong style="color:var(--text)">Is this mainnet?</strong> No — visual prototype.<br>
+          <strong style="color:var(--text)">How do I join Plasmanauts?</strong> Groups → HQ · checklist on Profile.<br>
+          <strong style="color:var(--text)">How do I sell?</strong> Marketplace or ＋ Create → Sell item.<br>
+          <strong style="color:var(--text)">AI tools?</strong> Ergon AI — image, video, code, text (prototype runs).
+        </p>
+      </div>
+      <div class="post">
+        <div class="badge">Ask the community</div>
+        <textarea placeholder="Your question…" style="width:100%;min-height:80px;padding:0.65rem;border-radius:12px;border:1px solid var(--border);background:#111;color:var(--text);box-sizing:border-box"></textarea>
+        <button class="primary" style="margin-top:0.5rem" onclick="alert('Question posted (prototype)')">Post question</button>
+        <button class="secondary" onclick="show('groups')">Groups</button>
+        <button class="secondary" onclick="show('messages')">Messages</button>
+      </div>
+      <div class="post">
+        <button class="secondary" onclick="show('education')">Education</button>
+        <button class="secondary" onclick="show('discover')">Discover</button>
+        <button class="secondary" onclick="show('contact')">Contact team</button>
+      </div>
+    </div>
+
+    <div id="contact" style="display:none">
+      <h2>📫 Contact</h2>
+      <div class="post">
+        <p style="font-size:0.88rem;color:var(--muted);line-height:1.5">Project channels (public):</p>
+        <div style="display:flex;flex-direction:column;gap:0.4rem">
+          <a class="secondary" style="text-decoration:none;padding:0.55rem 0.85rem;border-radius:12px;border:1px solid #444;color:var(--text)" href="https://github.com/Ergon-Network/ergon-network" target="_blank" rel="noopener">GitHub · Ergon-Network</a>
+          <a class="secondary" style="text-decoration:none;padding:0.55rem 0.85rem;border-radius:12px;border:1px solid #444;color:var(--text)" href="https://x.com/ergo_kalamees" target="_blank" rel="noopener">X · @ergo_kalamees</a>
+          <a class="secondary" style="text-decoration:none;padding:0.55rem 0.85rem;border-radius:12px;border:1px solid #444;color:var(--text)" href="https://www.reddit.com/user/Ergo-EST/" target="_blank" rel="noopener">Reddit · Ergo-EST</a>
+          <a class="secondary" style="text-decoration:none;padding:0.55rem 0.85rem;border-radius:12px;border:1px solid #444;color:var(--text)" href="https://ergon-network.github.io/ergon-network/" target="_blank" rel="noopener">Live prototype</a>
+        </div>
+      </div>
+      <div class="post">
+        <div class="badge">Message</div>
+        <input type="text" placeholder="Subject" style="width:100%;padding:0.55rem 0.7rem;border-radius:10px;border:1px solid var(--border);background:#111;color:var(--text);margin-bottom:0.4rem;box-sizing:border-box">
+        <textarea placeholder="How can we help?" style="width:100%;min-height:90px;padding:0.65rem;border-radius:12px;border:1px solid var(--border);background:#111;color:var(--text);box-sizing:border-box"></textarea>
+        <button class="primary" style="margin-top:0.5rem" onclick="alert('Message recorded (prototype)')">Send</button>
+      </div>
+    </div>
+
+    <div id="devhub" style="display:none">
+      <h2>🛠️ Dev &amp; Marketing</h2>
+      <p style="font-size:0.85rem;color:var(--muted);margin:0 0 0.9rem">Tools and links for people building or promoting the network.</p>
+      <div class="post">
+        <div class="badge">Development</div>
+        <div class="chain-bar">
+          <a class="chain-pill erg" href="https://github.com/Ergon-Network/ergon-network" target="_blank" rel="noopener">GitHub repo</a>
+          <a class="chain-pill erg" href="https://ergoplatform.org" target="_blank" rel="noopener">Ergo</a>
+          <a class="chain-pill sol" href="https://solana.com" target="_blank" rel="noopener">Solana</a>
+          <a class="chain-pill ada" href="https://cardano.org" target="_blank" rel="noopener">Cardano</a>
+          <a class="chain-pill icp" href="https://internetcomputer.org" target="_blank" rel="noopener">ICP</a>
+          <a class="chain-pill eth" href="https://ethereum.org" target="_blank" rel="noopener">Ethereum</a>
+        </div>
+        <button class="primary" onclick="show('discover')">Architecture</button>
+        <button class="secondary" onclick="show('ai')">AI code tools</button>
+        <button class="secondary" onclick="show('education')">ErgoScript learn</button>
+      </div>
+      <div class="post">
+        <div class="badge">Marketing &amp; growth</div>
+        <p style="font-size:0.85rem;color:var(--muted);line-height:1.5">Share the demo, run lives, list real goods, One Shout, Radio, Plasmanauts HQ.</p>
+        <button class="primary" onclick="show('live')">Go live</button>
+        <button class="secondary" onclick="show('cameo')">One Shout</button>
+        <button class="secondary" onclick="show('groups')">Plasmanauts</button>
+        <button class="secondary" onclick="show('sponsors')">Sponsors</button>
+        <a class="secondary" style="display:inline-block;text-decoration:none;padding:0.42rem 0.85rem;border-radius:999px;border:1px solid #444;color:var(--text)" href="https://x.com/ergo_kalamees" target="_blank" rel="noopener">X</a>
+        <a class="secondary" style="display:inline-block;text-decoration:none;padding:0.42rem 0.85rem;border-radius:999px;border:1px solid #444;color:var(--text)" href="https://github.com/Ergon-Network/ergon-network" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="post">
+        <div class="badge">Design &amp; product apps</div>
+        <p style="font-size:0.82rem;color:var(--muted)">Useful external tools (open in new tab) — not affiliated.</p>
+        <div class="chain-bar">
+          <a class="chain-pill" href="https://figma.com" target="_blank" rel="noopener">Figma</a>
+          <a class="chain-pill" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+          <a class="chain-pill" href="https://vercel.com" target="_blank" rel="noopener">Vercel</a>
+          <a class="chain-pill" href="https://www.canva.com" target="_blank" rel="noopener">Canva</a>
+          <a class="chain-pill" href="https://notion.so" target="_blank" rel="noopener">Notion</a>
+          <a class="chain-pill" href="https://discord.com" target="_blank" rel="noopener">Discord</a>
+          <a class="chain-pill" href="https://www.reddit.com" target="_blank" rel="noopener">Reddit</a>
+          <a class="chain-pill" href="https://x.com" target="_blank" rel="noopener">X</a>
+        </div>
       </div>
     </div>
 
