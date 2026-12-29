@@ -260,6 +260,7 @@
     <a href="#" onclick="show('groups')">👥 Groups</a>
     <a href="#" onclick="show('faith')">✨ Faith &amp; Spirit</a>
     <a href="#" onclick="show('discover')">🧭 Discover</a>
+    <a href="#" onclick="show('roadmap')">🙏 Roadmap · Mainnet</a>
     <a href="#" onclick="show('education')">📚 Education</a>
     <a href="#" onclick="show('music')">🎶 Radio & Music 🎶</a>
     <a href="#" onclick="show('create')">➕ Create</a>
@@ -2552,6 +2553,109 @@
           <a class="chain-pill" href="https://www.reddit.com" target="_blank" rel="noopener">Reddit</a>
           <a class="chain-pill" href="https://x.com" target="_blank" rel="noopener">X</a>
         </div>
+      </div>
+    </div>
+
+
+    <div id="roadmap" style="display:none">
+      <h2>🙏 Roadmap · Mainnet</h2>
+      <p style="font-size:0.85rem;color:var(--muted);margin:0 0 0.9rem">
+        Ergo-first path from this prototype to real mainnet connections.
+        Security before speed. No mainnet value until contracts are specified, tested, and reviewed.
+      </p>
+
+      <div class="post">
+        <div class="badge">Where we are</div>
+        <p style="font-size:0.9rem;line-height:1.5"><strong>Phase 0 — Visual prototype</strong> (now)</p>
+        <p style="font-size:0.85rem;color:var(--muted)">GitHub Pages app · modules mapped · Plasmanauts activation · no real funds at risk in-app</p>
+      </div>
+
+      <div class="post">
+        <div class="badge">Phase 1 · Spec</div>
+        <p style="font-size:0.88rem;color:var(--muted);line-height:1.55">
+          1. Write ErgoScript specs: escrow, donation memo, ride completion, shoutout delivery<br>
+          2. Define box layouts &amp; spending conditions<br>
+          3. Threat model (reentrancy-style misuse, griefing, fee edges)<br>
+          4. Public review in Ergo / Plasmanauts channels
+        </p>
+        <button class="secondary" onclick="show('education')">Education</button>
+        <button class="secondary" onclick="show('devhub')">Dev hub</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">Phase 2 · Testnet</div>
+        <p style="font-size:0.88rem;color:var(--muted);line-height:1.55">
+          1. Install / use <strong>Nautilus</strong> (or supported wallet) on Ergo testnet<br>
+          2. Deploy test contracts · faucet tokens only<br>
+          3. Connect wallet button in this app (read address · sign test tx)<br>
+          4. Record test vectors &amp; failure cases
+        </p>
+        <a class="primary" style="display:inline-block;text-decoration:none;padding:0.5rem 1rem;border-radius:999px" href="https://ergoplatform.org" target="_blank" rel="noopener">Ergo docs / ecosystem</a>
+        <button class="secondary" onclick="show('wallet')">Wallet screen</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">Phase 3 · Soft connections</div>
+        <p style="font-size:0.88rem;color:var(--muted);line-height:1.55">
+          1. Mainnet <em>read-only</em>: show ERG balance / explorer links<br>
+          2. Optional tip / donate to a published address (user-initiated)<br>
+          3. No custody of user keys in the web app<br>
+          4. Monitoring &amp; status page
+        </p>
+        <div class="chain-bar">
+          <a class="chain-pill erg" href="https://explorer.ergoplatform.com" target="_blank" rel="noopener">Ergo explorer</a>
+          <a class="chain-pill erg" href="https://ergoplatform.org" target="_blank" rel="noopener">Ergo</a>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="badge">Phase 4 · Bridged rails</div>
+        <p style="font-size:0.88rem;color:var(--muted);line-height:1.55">
+          1. Document Rosen-style / bridge paths for BTC &amp; others<br>
+          2. L2 / Solana / ICP only for speed layers that settle back<br>
+          3. Never move high-value logic off ErgoScript without a written reason
+        </p>
+        <div class="chain-bar">
+          <span class="chain-pill sol">Solana</span>
+          <span class="chain-pill ada">Cardano</span>
+          <span class="chain-pill eth">ETH L2</span>
+          <span class="chain-pill icp">ICP</span>
+          <span class="chain-pill btc">BTC</span>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="badge">Phase 5 · Mainnet modules</div>
+        <p style="font-size:0.88rem;color:var(--muted);line-height:1.55">
+          1. Independent review / audit where value is material<br>
+          2. Gradual limits (caps, allowlists) then open<br>
+          3. Marketplace escrow · One Shout · Lend/Donate as separate modules<br>
+          4. Incident response &amp; pause switches where appropriate
+        </p>
+      </div>
+
+      <div class="post">
+        <div class="badge">Step-by-step · you can do today</div>
+        <ol style="font-size:0.88rem;color:var(--muted);line-height:1.6;padding-left:1.2rem">
+          <li>Use the live prototype · report bugs in Ask &amp; Help</li>
+          <li>Join Plasmanauts HQ · ship content or listings</li>
+          <li>Read PROJECT_BIBLE.md on GitHub</li>
+          <li>Learn Ergo wallets &amp; testnet (no mainnet funds for experiments)</li>
+          <li>When Phase 1 specs exist — review them publicly</li>
+          <li>Only then: mainnet connect for real value flows</li>
+        </ol>
+        <button class="primary" onclick="show('groups')">Plasmanauts HQ</button>
+        <button class="secondary" onclick="show('help')">Ask &amp; Help</button>
+        <button class="secondary" onclick="show('safety')">Safety rules</button>
+        <a class="secondary" style="display:inline-block;text-decoration:none;padding:0.42rem 0.85rem;border-radius:999px;border:1px solid #444;color:var(--text)" href="https://github.com/Ergon-Network/ergon-network" target="_blank" rel="noopener">GitHub</a>
+      </div>
+
+      <div class="post">
+        <div class="badge">Prayer · intention</div>
+        <p style="font-size:0.88rem;color:var(--muted);line-height:1.5">
+          Build carefully. Protect users. Prefer truth over hype. Let the network serve real people —
+          Ergonauts, Sigmanauts, and Plasmanauts together.
+        </p>
       </div>
     </div>
 

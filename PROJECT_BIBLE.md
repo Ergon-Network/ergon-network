@@ -166,3 +166,9 @@ Preserve order: **Ergo (or equivalent high-assurance layer) before high-speed ad
 
 **Open source. Contributions and Ergo pre-work welcome.**  
 **Plasmanauts welcome — ship something that makes the network more alive.**
+
+---
+
+## Mainnet path
+
+See **MAINNET_PHASES.md** for Phase 0→5, step-by-step guide, and exit criteria.
