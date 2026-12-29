@@ -153,6 +153,18 @@
     }
     .faith-chip:hover { border-color: var(--accent); background: rgba(255,140,0,0.08); }
     .faith-chip span.ic { font-size: 1.1rem; }
+
+    .ai-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.7rem 0; }
+    @media (min-width: 520px) { .ai-tools { grid-template-columns: 1fr 1fr 1fr; } }
+    .ai-tool {
+      background: rgba(255,255,255,0.04); border: 1px solid #333; border-radius: 14px;
+      padding: 0.75rem 0.7rem; text-align: left; cursor: pointer; color: var(--text);
+      font-size: 0.82rem; line-height: 1.35;
+    }
+    .ai-tool:hover { border-color: var(--accent); background: rgba(255,140,0,0.1); }
+    .ai-tool .ic { font-size: 1.35rem; display: block; margin-bottom: 0.25rem; }
+    .ai-tool strong { display: block; font-size: 0.88rem; margin-bottom: 0.15rem; }
+    .ai-tool span.desc { color: var(--muted); font-size: 0.75rem; }
   </style>
 </head>
 <body>
@@ -328,28 +340,13 @@
       </div>
 
       <div class="post">
-        <div class="badge">⚡ Marketplace · live clocks</div>
-        <div class="post-header">
-          <img class="avatar-small" src="https://i.pravatar.cc/80?img=12" alt="">
-          <div><strong>Alex M.</strong> <span class="handle">· flash sale</span></div>
-        </div>
-        <p style="font-size:0.9rem"><strong>Handmade leather wallet</strong> — sale ticking down. Escrow-ready · ships UK · real goods only.</p>
-        <div class="sale-clock" data-ends="5h">⏰ Ends in <span class="t" data-h>04</span>:<span class="t" data-m>59</span>:<span class="t" data-s>59</span></div>
-        <div class="bid">1.2 ERG <span style="font-size:0.75rem;color:var(--muted);text-decoration:line-through">1.8 ERG</span></div>
-        <button class="primary" onclick="show('market')">View deal</button>
-        <button class="secondary">★ Save</button>
-      </div>
-
-      <div class="post">
-        <div class="badge">🌿 Local</div>
-        <div class="post-header">
-          <img class="avatar-small" src="https://i.pravatar.cc/80?img=32" alt="">
-          <div><strong>Sam K.</strong> <span class="handle">· plants</span></div>
-        </div>
-        <p>Plant cuttings &amp; small pots — limited offer. Also free cuttings on Charity / Share.</p>
-        <div class="sale-clock" data-ends="12h">⏰ Offer <span class="t" data-h>11</span>:<span class="t" data-m>59</span>:<span class="t" data-s>59</span></div>
-        <button class="primary" onclick="show('market')">Marketplace</button>
-        <button class="secondary" onclick="show('share')">Share</button>
+        <div class="badge">🛒 Marketplace · live now</div>
+        <p style="font-size:0.9rem;line-height:1.5">
+          Real goods with sale clocks: leather wallet, plants, <strong>Ergo community tees</strong>, boxing gear, ergonomic desk kit, and more.
+          Escrow framing · ERG / cards / PayPal.
+        </p>
+        <button class="primary" onclick="show('market')">Browse market</button>
+        <button class="secondary" onclick="show('share')">Charity / Share</button>
       </div>
 
       <div class="post">
@@ -507,16 +504,18 @@
       <div class="post" style="padding:0.7rem 1rem">
         <input type="search" placeholder="Search products, brands, categories…" style="width:100%;padding:0.55rem 0.8rem;border-radius:10px;border:1px solid var(--border);background:#111;color:var(--text)">
         <div class="pay-logos" style="margin-top:0.6rem">
-          <span>All</span><span>Electronics</span><span>Home</span><span>Fashion</span><span>Food</span><span>Tools</span><span>Deals</span>
+          <span>All</span><span>Electronics</span><span>Home</span><span>Fashion</span><span>Ergo merch</span><span>Boxing</span><span>Ergonomic</span><span>Food</span><span>Tools</span><span>Deals</span>
         </div>
       </div>
 
       <div class="post" style="padding:0.75rem 1rem">
         <div class="badge">Ending soon</div>
         <div class="deal-strip">
-          <div class="deal-chip"><strong>Leather wallet</strong>6h left · 1.2 ERG</div>
-          <div class="deal-chip"><strong>Plant pots</strong>14h left · 0.4 ERG</div>
-          <div class="deal-chip"><strong>Headphones</strong>2d left · deal</div>
+          <div class="deal-chip"><strong>Leather wallet</strong>6h · 1.2 ERG</div>
+          <div class="deal-chip"><strong>Ergo tee</strong>36h · 2.5 ERG</div>
+          <div class="deal-chip"><strong>Boxing gloves</strong>20h · 8 ERG</div>
+          <div class="deal-chip"><strong>Lumbar kit</strong>28h · 4.8 ERG</div>
+          <div class="deal-chip"><strong>Plants</strong>14h · 0.4 ERG</div>
         </div>
         <p style="font-size:0.75rem;color:var(--muted);margin:0">Clocks count down live on this device — helps real listings move faster.</p>
       </div>
@@ -581,6 +580,102 @@
     </div>
 
     <!-- NFT Auction -->
+      <div class="listing post">
+        <div class="badge">👕 Apparel · Community merch</div>
+        <div class="post-header">
+          <img class="avatar-small" src="https://i.pravatar.cc/80?img=8" alt="">
+          <div><strong>Node Shop</strong> <span class="handle">· 4.9 ★</span></div>
+        </div>
+        <strong>Ergo logo heavyweight tee</strong>
+        <div class="media" style="height:200px;background:linear-gradient(160deg,#1a1a12,#0d0d08);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem">
+          <span style="font-size:2rem;color:var(--accent)">Σ</span>
+          <span style="font-size:0.85rem;color:var(--muted)">Ergo community apparel</span>
+        </div>
+        <div class="sale-clock" data-ends="36h">⏰ Drop window <span class="t" data-h>35</span>:<span class="t" data-m>59</span>:<span class="t" data-s>59</span></div>
+        <div class="bid">2.5 ERG · sizes S–XXL</div>
+        <p style="font-size:0.8rem;color:var(--muted)">Fan / community style merch · not financial advice · ships folded · real fabric</p>
+        <div class="pay-logos"><span>ERG</span><span class="visa">VISA</span><span class="paypal">PayPal</span></div>
+        <button class="primary">Add to cart</button>
+        <button class="primary">Buy now</button>
+        <button class="secondary">★ Save</button>
+      </div>
+
+      <div class="listing post">
+        <div class="badge">👕 Hoodie</div>
+        <div class="post-header">
+          <img class="avatar-small" src="https://i.pravatar.cc/80?img=8" alt="">
+          <div><strong>Node Shop</strong> <span class="handle">· 4.9 ★</span></div>
+        </div>
+        <strong>Ergonaut black hoodie</strong>
+        <div class="media" style="height:180px;background:linear-gradient(160deg,#121218,#000);display:flex;align-items:center;justify-content:center;color:var(--muted)">Hoodie mock · orange accent print</div>
+        <div class="bid">5.5 ERG · ~£11</div>
+        <p style="font-size:0.8rem;color:var(--muted)">Soft fleece · community design · real goods only</p>
+        <button class="primary">Buy now</button>
+        <button class="secondary">★ Save</button>
+      </div>
+
+      <div class="listing post">
+        <div class="badge">🥊 Boxing · Training</div>
+        <div class="post-header">
+          <img class="avatar-small" src="https://i.pravatar.cc/80?img=52" alt="">
+          <div><strong>Ring Ready</strong> <span class="handle">· 4.8 ★ (89)</span></div>
+        </div>
+        <strong>Boxing gloves + hand wraps set</strong>
+        <div class="media" style="height:200px;background:url('https://images.unsplash.com/photo-1549719386-4bd1da3c45b3?w=600') center/cover"></div>
+        <div class="sale-clock" data-ends="20h">⏰ Deal <span class="t" data-h>19</span>:<span class="t" data-m>59</span>:<span class="t" data-s>59</span></div>
+        <div class="bid">8.0 ERG · 12–16 oz options</div>
+        <p style="font-size:0.8rem;color:var(--muted)">Training gear · adult sizes · UK shipping · returns 14 days</p>
+        <div class="pay-logos"><span>ERG</span><span class="visa">VISA</span><span class="mc">MC</span><span class="paypal">PayPal</span></div>
+        <button class="primary">Add to cart</button>
+        <button class="primary">Buy now</button>
+      </div>
+
+      <div class="listing post">
+        <div class="badge">🥊</div>
+        <strong>Jump rope + focus pads</strong>
+        <div class="media" style="height:160px;background:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600') center/cover"></div>
+        <div class="bid">3.2 ERG</div>
+        <p style="font-size:0.8rem;color:var(--muted)">Home training bundle · real gear</p>
+        <button class="primary">Buy now</button>
+        <button class="secondary">★ Save</button>
+      </div>
+
+      <div class="listing post">
+        <div class="badge">🪑 Ergonomic · Desk</div>
+        <div class="post-header">
+          <img class="avatar-small" src="https://i.pravatar.cc/80?img=60" alt="">
+          <div><strong>Desk Lab</strong> <span class="handle">· 4.7 ★</span></div>
+        </div>
+        <strong>Ergonomic lumbar cushion + wrist rest kit</strong>
+        <div class="media" style="height:200px;background:url('https://images.unsplash.com/photo-1593062096033-9a2b62531d6a?w=600') center/cover"></div>
+        <div class="sale-clock" data-ends="28h">⏰ Sale <span class="t" data-h>27</span>:<span class="t" data-m>59</span>:<span class="t" data-s>59</span></div>
+        <div class="bid">4.8 ERG</div>
+        <p style="font-size:0.8rem;color:var(--muted)">For long coding / warehouse admin sessions · posture support · real goods</p>
+        <div class="pay-logos"><span>ERG</span><span class="visa">VISA</span><span class="paypal">PayPal</span></div>
+        <button class="primary">Add to cart</button>
+        <button class="primary">Buy now</button>
+      </div>
+
+      <div class="listing post">
+        <div class="badge">⌨️ Ergonomic</div>
+        <strong>Split ergonomic keyboard (wired)</strong>
+        <div class="media" style="height:180px;background:url('https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600') center/cover"></div>
+        <div class="bid">18 ERG · limited</div>
+        <p style="font-size:0.8rem;color:var(--muted)">Reduce strain for builders · plug-and-play · escrow available</p>
+        <button class="primary">Buy now</button>
+        <button class="secondary" onclick="show('wallet')">Wallet</button>
+      </div>
+
+      <div class="listing post">
+        <div class="badge">🧢 Accessories</div>
+        <strong>Ergo orange cap</strong>
+        <div class="media" style="height:160px;background:linear-gradient(135deg,#ff8c00,#332200);display:flex;align-items:center;justify-content:center;color:#111;font-weight:700">ERGO</div>
+        <div class="bid">1.5 ERG</div>
+        <p style="font-size:0.8rem;color:var(--muted)">Community colourway · adjustable</p>
+        <button class="primary">Buy now</button>
+      </div>
+
+
     <div id="nft" style="display:none">
       <h2>NFT Auction</h2>
 
@@ -1050,6 +1145,8 @@
     <!-- Ergon AI Agent (further expanded) -->
     <div id="agent" style="display:none">
       <h2>Ergon AI Agent</h2>
+      <p style="font-size:0.85rem;color:var(--muted)">Agent proposes actions. You approve. For generate image / video / code, use <button class="secondary" onclick="show('ai')">Ergon AI tools</button></p>
+
       <div class="ai-card">
         <div class="badge">Pseudonymous · Optional verification · Anti-bot limits</div>
         <p>Agent proposes. Contracts enforce limits. You approve or reject.</p>
@@ -1112,35 +1209,60 @@
     </div>
 
     <!-- Ergon AI (with Amazon Ergo option) -->
-    <div id="ai" style="display:none">
+        <div id="ai" style="display:none">
       <h2>Ergon AI</h2>
-      <div class="ai-card">
-        <div class="badge">Powered by external models · Constrained by ErgoScript</div>
-        <p>Choose a model backend. Actions still require on-chain approval and respect limits.</p>
-        <div style="margin:0.6rem 0">
-          <button class="secondary" style="border-color:var(--accent)">Amazon Ergo</button>
-          <button class="secondary">Other LLM</button>
-          <button class="secondary">Local / Self-hosted</button>
+      <p style="font-size:0.85rem;color:var(--muted);margin:0 0 0.8rem">
+        Creative and builder tools in one place. Outputs are local/prototype until you export.
+        High-value or on-chain actions still need your approval — ErgoScript stays the rule layer.
+      </p>
+
+      <div class="post">
+        <div class="badge">Model backend</div>
+        <button class="secondary" style="border-color:var(--accent)">Default</button>
+        <button class="secondary">Amazon Ergo</button>
+        <button class="secondary">Other LLM</button>
+        <button class="secondary">Local / self-hosted</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">Tools</div>
+        <div class="ai-tools">
+          <button type="button" class="ai-tool" onclick="aiTool('image')"><span class="ic">🖼️</span><strong>Generate image</strong><span class="desc">Picture from a text prompt</span></button>
+          <button type="button" class="ai-tool" onclick="aiTool('video')"><span class="ic">🎬</span><strong>Generate video</strong><span class="desc">Short clip / motion prompt</span></button>
+          <button type="button" class="ai-tool" onclick="aiTool('edit')"><span class="ic">✨</span><strong>Edit image</strong><span class="desc">Restyle, expand, clean up</span></button>
+          <button type="button" class="ai-tool" onclick="aiTool('code')"><span class="ic">⌨️</span><strong>Write code</strong><span class="desc">HTML, JS, ErgoScript sketches</span></button>
+          <button type="button" class="ai-tool" onclick="aiTool('ergoscript')"><span class="ic">📜</span><strong>ErgoScript help</strong><span class="desc">Boxes, conditions, patterns</span></button>
+          <button type="button" class="ai-tool" onclick="aiTool('write')"><span class="ic">✍️</span><strong>Write text</strong><span class="desc">Captions, posts, docs</span></button>
+          <button type="button" class="ai-tool" onclick="aiTool('translate')"><span class="ic">🌐</span><strong>Translate</strong><span class="desc">EN · ES · 中文 · ET · more</span></button>
+          <button type="button" class="ai-tool" onclick="aiTool('summarize')"><span class="ic">📝</span><strong>Summarize</strong><span class="desc">Long text → short brief</span></button>
+          <button type="button" class="ai-tool" onclick="aiTool('audio')"><span class="ic">🎙️</span><strong>Voice / audio</strong><span class="desc">Script to speech ideas</span></button>
+          <button type="button" class="ai-tool" onclick="aiTool('prompt')"><span class="ic">🎯</span><strong>Prompt builder</strong><span class="desc">Better prompts for art &amp; code</span></button>
+          <button type="button" class="ai-tool" onclick="aiTool('market')"><span class="ic">🛒</span><strong>Listing copy</strong><span class="desc">Titles &amp; descriptions</span></button>
+          <button type="button" class="ai-tool" onclick="aiTool('agent')"><span class="ic">🤖</span><strong>Open agent</strong><span class="desc">Propose actions you approve</span></button>
         </div>
-        <div class="ai-bubble">You: Is this NFT auction safe?</div>
-        <div class="ai-bubble">Ergon AI (via Amazon Ergo): Auction uses a standard ErgoScript box. Creator royalty is enforced. Current bid is above reserve. No admin key can cancel. Recommend bidding only what you can afford.</div>
-        <div class="ai-bubble">You: Suggest a listing price</div>
-        <div class="ai-bubble">Ergon AI: Based on similar items, 1.1–1.3 ERG looks reasonable. 1% fee would go to the pool.</div>
-        <div style="margin:0.6rem 0">
-          <button class="secondary" onclick="alert('Routes to Amazon Ergo or selected model')">Audit Contract</button>
-          <button class="secondary">NFT Scan</button>
-          <button class="secondary">Game Odds</button>
-          <button class="secondary">Payment Route</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">Workspace</div>
+        <textarea id="aiPrompt" placeholder="Describe what you want… e.g. Ergo orange hoodie product shot, or a small ErgoScript escrow sketch" style="width:100%;min-height:90px;padding:0.7rem;border-radius:12px;border:1px solid var(--border);background:#111;color:var(--text);box-sizing:border-box"></textarea>
+        <div style="margin-top:0.55rem;display:flex;flex-wrap:wrap;gap:0.4rem">
+          <button class="primary" onclick="aiRun()">Run tool</button>
+          <button class="secondary" onclick="document.getElementById('aiPrompt').value=''">Clear</button>
+          <button class="secondary" onclick="show('agent')">AI Agent</button>
+          <button class="secondary" onclick="show('create')">＋ Create</button>
         </div>
-        <div class="chat-input" style="display:flex;gap:0.5rem">
-          <input id="aiInput" placeholder="Ask Ergon AI..." style="flex:1;background:#111;border:1px solid #333;color:white;padding:0.5rem;border-radius:999px">
-          <button class="primary" onclick="askAI()">Ask</button>
-        </div>
-        <p style="font-size:0.75rem;color:var(--muted);margin-top:0.5rem">Amazon Ergo is an external open-weights model (API). It proposes; Ergo contracts decide what is allowed.</p>
+        <div id="aiOut" class="ai-bubble" style="margin-top:0.7rem;display:none"></div>
+      </div>
+
+      <div class="post">
+        <div class="badge">Safety</div>
+        <p style="font-size:0.84rem;color:var(--muted);line-height:1.5">
+          AI is labelled. Agents cannot pose as humans in dating. Spending and listings need your confirm.
+          No generation of illegal content. 21+ rules still apply in adult sections.
+        </p>
       </div>
     </div>
 
-    <!-- Discover: Games, News, Cross-chain -->
     <div id="discover" style="display:none">
       <h2>Discover</h2>
       <div class="post">
@@ -2186,6 +2308,63 @@
       box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
+
+    let _aiTool = 'write';
+    function aiTool(name) {
+      _aiTool = name;
+      const hints = {
+        image: 'Describe the image (subject, style, lighting)…',
+        video: 'Describe the short video (motion, camera, mood)…',
+        edit: 'Describe the edit (remove background, restyle, crop)…',
+        code: 'What should the code do? Language?…',
+        ergoscript: 'Describe the contract behaviour (escrow, conditions)…',
+        write: 'What should we write? Tone? Length?…',
+        translate: 'Paste text and name the target language…',
+        summarize: 'Paste the long text to summarize…',
+        audio: 'Script or talking points for voice…',
+        prompt: 'Rough idea — we tighten the prompt…',
+        market: 'Product + key facts for a listing…',
+        agent: 'Action for the agent to propose…'
+      };
+      const ta = document.getElementById('aiPrompt');
+      if (ta) ta.placeholder = hints[name] || 'Describe what you want…';
+      if (name === 'agent') { show('agent'); return; }
+      document.querySelectorAll('.ai-tool').forEach(b => b.style.borderColor = '#333');
+      if (event && event.currentTarget) event.currentTarget.style.borderColor = 'var(--accent)';
+    }
+    function aiRun() {
+      const q = (document.getElementById('aiPrompt') || {}).value || '';
+      const out = document.getElementById('aiOut');
+      if (!out) return;
+      out.style.display = 'block';
+      if (!q.trim()) {
+        out.textContent = 'Add a prompt first, then run.';
+        return;
+      }
+      const labels = {
+        image: 'Image job queued (prototype)',
+        video: 'Video job queued (prototype)',
+        edit: 'Edit job queued (prototype)',
+        code: 'Code draft (prototype)',
+        ergoscript: 'ErgoScript sketch (prototype)',
+        write: 'Draft text (prototype)',
+        translate: 'Translation (prototype)',
+        summarize: 'Summary (prototype)',
+        audio: 'Audio script (prototype)',
+        prompt: 'Improved prompt (prototype)',
+        market: 'Listing copy (prototype)'
+      };
+      let body = labels[_aiTool] || 'Done (prototype)';
+      if (_aiTool === 'write' || _aiTool === 'market' || _aiTool === 'prompt' || _aiTool === 'summarize') {
+        body += '\\n\\n' + '“' + q.slice(0, 180) + (q.length > 180 ? '…' : '') + '”\\n\\n→ Connect a model backend to generate full output.';
+      } else if (_aiTool === 'code' || _aiTool === 'ergoscript') {
+        body += '\\n\\n// sketch for: ' + q.slice(0, 120) + '\\n// Approve before any on-chain use.';
+      } else {
+        body += '\\n\\nPrompt saved. Generation runs when a model backend is connected.';
+      }
+      out.textContent = body;
+    }
+
   </script>
 
   <!-- Minimal bottom strip: + and Call only -->
@@ -2219,6 +2398,7 @@
         <button type="button" onclick="show('music');toggleCreate()"><span>🎶</span>Music</button>
         <button type="button" onclick="show('cameo');toggleCreate()"><span>🎥</span>One Shout</button>
         <button type="button" onclick="show('lend');toggleCreate()"><span>🪙</span>Lend / Donate</button>
+        <button type="button" onclick="show('ai');toggleCreate()"><span>🤖</span>AI tools</button>
       </div>
       <button type="button" class="secondary" style="width:100%;margin-top:0.9rem" onclick="toggleCreate()">Close</button>
     </div>
