@@ -176,6 +176,25 @@
     .plan-card .price { font-size: 1.35rem; color: var(--accent2); font-weight: 700; }
     .plan-card .price small { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
     .plan-card ul { margin: 0.3rem 0 0.5rem; padding-left: 1.1rem; color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+
+    .settings-row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 0.6rem; padding: 0.55rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.88rem;
+    }
+    .settings-row:last-child { border-bottom: none; }
+    .settings-row label { color: var(--text); }
+    .world-clocks { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .world-clocks .wc {
+      background: #0a0a12; border: 1px solid #333; border-radius: 12px; padding: 0.55rem 0.65rem;
+      font-size: 0.8rem;
+    }
+    .world-clocks .wc strong { display: block; color: var(--accent2); font-size: 1rem; font-variant-numeric: tabular-nums; }
+    .theme-swatches { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .theme-swatches button {
+      width: 36px; height: 36px; border-radius: 50%; border: 2px solid #444; cursor: pointer; padding: 0;
+    }
+    .theme-swatches button.active { border-color: #fff; box-shadow: 0 0 0 2px var(--accent); }
   </style>
 </head>
 <body>
@@ -222,6 +241,7 @@
     <a href="#" onclick="show('music')">Radio & Music 🎶</a>
     <a href="#" onclick="show('create')">＋ Create</a>
     <a href="#" onclick="show('profile')">Profile</a>
+    <a href="#" onclick="show('settings')">🔧 Settings</a>
   </nav>
 
   <main>
@@ -2158,6 +2178,124 @@
       </div>
     </div>
 
+
+    <div id="settings" style="display:none">
+      <h2>🔧 Settings</h2>
+      <p style="font-size:0.85rem;color:var(--muted);margin:0 0 0.9rem">Clocks, calendar, appearance, privacy, and app preferences. Saved on this device.</p>
+
+      <div class="post">
+        <div class="badge">World clock</div>
+        <div class="world-clocks" id="worldClocks">
+          <div class="wc"><span>London</span><strong data-tz="Europe/London">--:--</strong></div>
+          <div class="wc"><span>New York</span><strong data-tz="America/New_York">--:--</strong></div>
+          <div class="wc"><span>Tokyo</span><strong data-tz="Asia/Tokyo">--:--</strong></div>
+          <div class="wc"><span>Tallinn</span><strong data-tz="Europe/Tallinn">--:--</strong></div>
+          <div class="wc"><span>Dubai</span><strong data-tz="Asia/Dubai">--:--</strong></div>
+          <div class="wc"><span>UTC</span><strong data-tz="UTC">--:--</strong></div>
+        </div>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:0.5rem">Local device time: <strong id="localTime">--</strong></p>
+      </div>
+
+      <div class="post">
+        <div class="badge">Calendar &amp; time</div>
+        <div class="settings-row">
+          <label>Today</label>
+          <strong id="calToday">—</strong>
+        </div>
+        <div class="settings-row">
+          <label>Time format</label>
+          <select id="timeFormat" onchange="saveSettings()" style="background:#111;color:var(--text);border:1px solid #444;border-radius:8px;padding:0.3rem 0.5rem">
+            <option value="24">24-hour</option>
+            <option value="12">12-hour</option>
+          </select>
+        </div>
+        <div class="settings-row">
+          <label>Week starts</label>
+          <select id="weekStart" onchange="saveSettings()" style="background:#111;color:var(--text);border:1px solid #444;border-radius:8px;padding:0.3rem 0.5rem">
+            <option value="mon">Monday</option>
+            <option value="sun">Sunday</option>
+          </select>
+        </div>
+        <div id="miniCal" style="font-size:0.8rem;color:var(--muted);margin-top:0.4rem;line-height:1.6"></div>
+      </div>
+
+      <div class="post">
+        <div class="badge">Appearance · colours</div>
+        <p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.5rem">Accent theme</p>
+        <div class="theme-swatches" id="themeSwatches">
+          <button type="button" title="Orange" data-theme="orange" style="background:#ff8c00" onclick="setTheme('orange')"></button>
+          <button type="button" title="Green" data-theme="green" style="background:#6e975e" onclick="setTheme('green')"></button>
+          <button type="button" title="Blue" data-theme="blue" style="background:#3b82f6" onclick="setTheme('blue')"></button>
+          <button type="button" title="Purple" data-theme="purple" style="background:#a855f7" onclick="setTheme('purple')"></button>
+          <button type="button" title="Rose" data-theme="rose" style="background:#fb7185" onclick="setTheme('rose')"></button>
+          <button type="button" title="Gold" data-theme="gold" style="background:#eab308" onclick="setTheme('gold')"></button>
+          <button type="button" title="Cyan" data-theme="cyan" style="background:#22d3ee" onclick="setTheme('cyan')"></button>
+        </div>
+        <div class="settings-row" style="margin-top:0.6rem">
+          <label>Reduce motion</label>
+          <input type="checkbox" id="reduceMotion" onchange="saveSettings()">
+        </div>
+        <div class="settings-row">
+          <label>Compact lists</label>
+          <input type="checkbox" id="compactUi" onchange="saveSettings()">
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="badge">Language &amp; region</div>
+        <div class="settings-row">
+          <label>App language</label>
+          <button class="secondary" onclick="toggleNav();document.getElementById('langBar')?.scrollIntoView()">Open language flags</button>
+        </div>
+        <div class="settings-row">
+          <label>Currency label</label>
+          <select id="currencyLabel" onchange="saveSettings()" style="background:#111;color:var(--text);border:1px solid #444;border-radius:8px;padding:0.3rem 0.5rem">
+            <option value="ERG">ERG</option>
+            <option value="ERG_GBP">ERG + £</option>
+            <option value="ERG_USD">ERG + $</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="badge">Notifications</div>
+        <div class="settings-row"><label>Sales &amp; clocks</label><input type="checkbox" id="nSales" checked onchange="saveSettings()"></div>
+        <div class="settings-row"><label>Messages</label><input type="checkbox" id="nMsg" checked onchange="saveSettings()"></div>
+        <div class="settings-row"><label>Live &amp; One Shout</label><input type="checkbox" id="nLive" checked onchange="saveSettings()"></div>
+        <div class="settings-row"><label>Plasmanauts HQ</label><input type="checkbox" id="nPlasma" checked onchange="saveSettings()"></div>
+        <div class="settings-row"><label>Marketing tips</label><input type="checkbox" id="nMkt" onchange="saveSettings()"></div>
+      </div>
+
+      <div class="post">
+        <div class="badge">Privacy &amp; safety</div>
+        <div class="settings-row"><label>Show online status</label><input type="checkbox" id="pOnline" checked onchange="saveSettings()"></div>
+        <div class="settings-row"><label>Read receipts</label><input type="checkbox" id="pRead" checked onchange="saveSettings()"></div>
+        <div class="settings-row"><label>Allow AI suggestions</label><input type="checkbox" id="pAi" checked onchange="saveSettings()"></div>
+        <div class="settings-row"><label>Adult sections locked</label><input type="checkbox" id="pAdult" checked onchange="saveSettings()"></div>
+        <button class="secondary" onclick="show('dating')">Dating &amp; flags</button>
+        <button class="secondary" onclick="show('ergobate')">21+ gate</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">Wallet &amp; network</div>
+        <div class="settings-row"><label>Default pay asset</label>
+          <select id="payAsset" onchange="saveSettings()" style="background:#111;color:var(--text);border:1px solid #444;border-radius:8px;padding:0.3rem 0.5rem">
+            <option>ERG</option><option>SigUSD</option><option>USDT</option>
+          </select>
+        </div>
+        <div class="settings-row"><label>Testnet mode</label><input type="checkbox" id="testnet" onchange="saveSettings()"></div>
+        <button class="secondary" onclick="show('wallet')">Open wallet</button>
+        <button class="secondary" onclick="show('plans')">Plans</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">Data</div>
+        <button class="secondary" onclick="localStorage.removeItem('ergon_settings');alert('Settings cleared');location.reload()">Reset settings</button>
+        <button class="secondary" onclick="alert('Export (prototype)')">Export preferences</button>
+        <button class="secondary" onclick="show('profile')">Profile</button>
+      </div>
+    </div>
+
   </main>
 
   <script>
@@ -2464,6 +2602,99 @@
       out.textContent = body;
     }
 
+
+    const THEMES = {
+      orange: { accent: '#ff8c00', accent2: '#ffb347' },
+      green: { accent: '#6e975e', accent2: '#a3d977' },
+      blue: { accent: '#3b82f6', accent2: '#93c5fd' },
+      purple: { accent: '#a855f7', accent2: '#d8b4fe' },
+      rose: { accent: '#fb7185', accent2: '#fda4af' },
+      gold: { accent: '#eab308', accent2: '#fde047' },
+      cyan: { accent: '#22d3ee', accent2: '#a5f3fc' }
+    };
+    function setTheme(name) {
+      const th = THEMES[name] || THEMES.orange;
+      document.documentElement.style.setProperty('--accent', th.accent);
+      document.documentElement.style.setProperty('--accent2', th.accent2);
+      document.documentElement.style.setProperty('--border', th.accent.replace(')', ', 0.18)').replace('rgb', 'rgba').replace('#', ''));
+      // simple border from hex
+      const borderMap = {
+        orange: 'rgba(255,140,0,0.18)', green: 'rgba(110,151,94,0.25)', blue: 'rgba(59,130,246,0.25)',
+        purple: 'rgba(168,85,247,0.25)', rose: 'rgba(251,113,133,0.25)', gold: 'rgba(234,179,8,0.25)', cyan: 'rgba(34,211,238,0.25)'
+      };
+      document.documentElement.style.setProperty('--border', borderMap[name] || borderMap.orange);
+      document.querySelectorAll('#themeSwatches button').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-theme') === name);
+      });
+      try {
+        const s = JSON.parse(localStorage.getItem('ergon_settings') || '{}');
+        s.theme = name;
+        localStorage.setItem('ergon_settings', JSON.stringify(s));
+      } catch (e) {}
+    }
+    function saveSettings() {
+      const s = {
+        timeFormat: (document.getElementById('timeFormat') || {}).value,
+        weekStart: (document.getElementById('weekStart') || {}).value,
+        currencyLabel: (document.getElementById('currencyLabel') || {}).value,
+        payAsset: (document.getElementById('payAsset') || {}).value,
+        reduceMotion: !!(document.getElementById('reduceMotion') || {}).checked,
+        compactUi: !!(document.getElementById('compactUi') || {}).checked,
+        nSales: !!(document.getElementById('nSales') || {}).checked,
+        nMsg: !!(document.getElementById('nMsg') || {}).checked,
+        nLive: !!(document.getElementById('nLive') || {}).checked,
+        nPlasma: !!(document.getElementById('nPlasma') || {}).checked,
+        nMkt: !!(document.getElementById('nMkt') || {}).checked,
+        pOnline: !!(document.getElementById('pOnline') || {}).checked,
+        pRead: !!(document.getElementById('pRead') || {}).checked,
+        pAi: !!(document.getElementById('pAi') || {}).checked,
+        pAdult: !!(document.getElementById('pAdult') || {}).checked,
+        testnet: !!(document.getElementById('testnet') || {}).checked
+      };
+      try {
+        const prev = JSON.parse(localStorage.getItem('ergon_settings') || '{}');
+        localStorage.setItem('ergon_settings', JSON.stringify(Object.assign(prev, s)));
+      } catch (e) {}
+      if (s.reduceMotion) document.body.style.setProperty('animation', 'none');
+      tickClocks();
+    }
+    function loadSettings() {
+      try {
+        const s = JSON.parse(localStorage.getItem('ergon_settings') || '{}');
+        if (s.theme) setTheme(s.theme);
+        else setTheme('orange');
+        const map = ['timeFormat','weekStart','currencyLabel','payAsset'];
+        map.forEach(id => { const el = document.getElementById(id); if (el && s[id] != null) el.value = s[id]; });
+        ['reduceMotion','compactUi','nSales','nMsg','nLive','nPlasma','nMkt','pOnline','pRead','pAi','pAdult','testnet'].forEach(id => {
+          const el = document.getElementById(id); if (el && s[id] != null) el.checked = !!s[id];
+        });
+      } catch (e) { setTheme('orange'); }
+    }
+    function tickClocks() {
+      const fmt = (document.getElementById('timeFormat') || {}).value === '12';
+      const opts = { hour: '2-digit', minute: '2-digit', hour12: fmt };
+      document.querySelectorAll('#worldClocks [data-tz]').forEach(el => {
+        try {
+          el.textContent = new Intl.DateTimeFormat(undefined, { ...opts, timeZone: el.getAttribute('data-tz') }).format(new Date());
+        } catch (e) { el.textContent = '--:--'; }
+      });
+      const local = document.getElementById('localTime');
+      if (local) local.textContent = new Intl.DateTimeFormat(undefined, { ...opts, second: '2-digit', weekday: 'short' }).format(new Date());
+      const cal = document.getElementById('calToday');
+      if (cal) cal.textContent = new Intl.DateTimeFormat(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
+      const mini = document.getElementById('miniCal');
+      if (mini) {
+        const now = new Date();
+        const y = now.getFullYear(), m = now.getMonth();
+        const days = new Date(y, m + 1, 0).getDate();
+        const names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+        mini.textContent = names[now.getDay()] + ' · day ' + now.getDate() + ' of ' + days + ' · ' + now.toLocaleString(undefined, { month: 'long' });
+      }
+    }
+    setInterval(tickClocks, 1000);
+    document.addEventListener('DOMContentLoaded', () => { loadSettings(); tickClocks(); });
+    setTimeout(() => { loadSettings(); tickClocks(); }, 50);
+
   </script>
 
   <!-- Minimal bottom strip: + and Call only -->
@@ -2499,6 +2730,7 @@
         <button type="button" onclick="show('lend');toggleCreate()"><span>🪙</span>Lend / Donate</button>
         <button type="button" onclick="show('ai');toggleCreate()"><span>🤖</span>AI tools</button>
         <button type="button" onclick="show('plans');toggleCreate()"><span>⭐</span>Plans</button>
+        <button type="button" onclick="show('settings');toggleCreate()"><span>🔧</span>Settings</button>
       </div>
       <button type="button" class="secondary" style="width:100%;margin-top:0.9rem" onclick="toggleCreate()">Close</button>
     </div>
