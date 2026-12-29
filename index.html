@@ -1729,7 +1729,29 @@
           <button type="button" class="faith-chip" onclick="openFaith('gnostic')"><span class="ic">📜</span> Gnostic</button>
           <button type="button" class="faith-chip" onclick="openFaith('meditation')"><span class="ic">🧘</span> Meditation</button>
           <button type="button" class="faith-chip" onclick="openFaith('interfaith')"><span class="ic">🤝</span> Interfaith</button>
+          <button type="button" class="faith-chip" onclick="openFaith('aliens')"><span class="ic">👽</span> Aliens / Races</button>
+          <button type="button" class="faith-chip" onclick="openFaith('plasma')"><span class="ic">🧬</span> Plasma Keys</button>
         </div>
+      </div>
+
+      
+      <div class="post" style="border-color:rgba(175,0,255,0.35)">
+        <div class="badge">👽 → 🧬 Plasma lane</div>
+        <strong>Aliens, races &amp; Plasma Keys</strong>
+        <p style="font-size:0.88rem;color:var(--muted);line-height:1.55">
+          The <strong>Aliens / Races</strong> room is the open cosmic forum.
+          It points into the <strong>Plasma</strong> product path:
+        </p>
+        <ul style="font-size:0.85rem;color:var(--muted);line-height:1.55;padding-left:1.15rem">
+          <li><strong>Plasma Key Tarot</strong> — key cards &amp; archetypes</li>
+          <li><strong>Board games</strong> — tabletop paths through the lore</li>
+          <li><strong>Plasma holographic interactive origin book</strong> — living origin story</li>
+          <li><strong>Genesis Dream Team NFT</strong> — founding Plasmanaut artifact</li>
+        </ul>
+        <button class="primary" onclick="openFaith('aliens')">Aliens / Races</button>
+        <button class="primary" onclick="openFaith('plasma')">Plasma Keys</button>
+        <button class="secondary" onclick="show('nft')">Genesis NFT</button>
+        <button class="secondary" onclick="show('groups')">Plasmanauts HQ</button>
       </div>
 
       <div class="post" id="faithDetail" style="display:none">
@@ -1980,7 +2002,17 @@
       starseed: { title: 'Starseeds', badge: '🌌 Starseed', body: 'Cosmic identity, mission talk, and mutual support without superiority claims.' },
       gnostic: { title: 'Gnostic', badge: '📜 Gnostic', body: 'Inner knowledge traditions, texts, and contemplative discussion.' },
       meditation: { title: 'Meditation', badge: '🧘 Meditation', body: 'Sit together, share techniques, and keep practice rooms quiet and kind.' },
-      interfaith: { title: 'Interfaith', badge: '🤝 Interfaith', body: 'Dialogue across traditions. Listen first. Build peace and shared projects.' }
+      interfaith: { title: 'Interfaith', badge: '🤝 Interfaith', body: 'Dialogue across traditions. Listen first. Build peace and shared projects.' },
+      aliens: {
+        title: 'Aliens / Star races',
+        badge: '👽 Aliens / Races',
+        body: 'A respectful space for star-race lore, contact culture, and cosmic identity — without superiority claims or scams. Points into Plasma Key Tarot, board play, and the holographic origin book work under Plasmanauts.'
+      },
+      plasma: {
+        title: 'Plasma Keys',
+        badge: '🧬 Plasma Keys',
+        body: 'Plasma Key Tarot, board-game paths, and the plasma holographic interactive origin book. Play, study, and build the lore that sits with Genesis NFT and Omnia Nexus Ergo Network.'
+      }
     };
     function openFaith(key) {
       const f = FAITH[key];
