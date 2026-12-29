@@ -142,6 +142,17 @@
       border-radius: 12px; padding: 0.55rem 0.75rem; font-size: 0.8rem; min-width: 140px;
     }
     .deal-chip strong { display: block; color: var(--accent2); font-size: 0.85rem; }
+
+    .faith-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+    @media (min-width: 520px) { .faith-grid { grid-template-columns: 1fr 1fr 1fr; } }
+    .faith-chip {
+      display: flex; align-items: center; gap: 0.4rem;
+      background: rgba(255,255,255,0.04); border: 1px solid #333;
+      border-radius: 12px; padding: 0.55rem 0.7rem; font-size: 0.84rem;
+      cursor: pointer; color: var(--text); text-align: left; width: 100%;
+    }
+    .faith-chip:hover { border-color: var(--accent); background: rgba(255,140,0,0.08); }
+    .faith-chip span.ic { font-size: 1.1rem; }
   </style>
 </head>
 <body>
@@ -181,6 +192,7 @@
     <a href="#" onclick="show('dating')">Dating</a>
     <a href="#" onclick="show('ergobate')" style="color:#ff6b9d">Ergobate 21+ 🌍</a>
     <a href="#" onclick="show('groups')">Groups</a>
+    <a href="#" onclick="show('faith')">Faith &amp; Spirit</a>
     <a href="#" onclick="show('discover')">Discover</a>
     <a href="#" onclick="show('education')">Education</a>
     <a href="#" onclick="show('music')">Radio & Music 🎶</a>
@@ -624,6 +636,13 @@
         <button class="secondary" onclick="show('live')">Go live</button>
         <button class="secondary" onclick="show('market')">Marketplace</button>
         <button class="secondary" onclick="show('agent')">AI</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">✝️ ✡️ ☪️ 🕉 ☸️ ✨</div>
+        <strong>Faith &amp; Spirit</strong>
+        <p style="font-size:0.85rem;color:var(--muted)">One link to Christian, Jewish, Muslim, Hindu, Buddhist, Spiritual, Lightworker, Starseed, and more communities.</p>
+        <button class="primary" onclick="show('faith')">Open all communities</button>
       </div>
       <div class="post">
         <strong>Ergo Builders</strong>
@@ -1683,6 +1702,58 @@
       </div>
     </div>
 
+
+    <div id="faith" style="display:none">
+      <h2>Faith &amp; Spirit</h2>
+      <p style="font-size:0.85rem;color:var(--muted);margin:0 0 0.9rem">
+        One door to many communities. Respect first — no harassment, no forced conversion.
+        Main profile stays real; groups may allow usernames. Plasmanauts, Ergonauts, and builders of every path are welcome when they contribute in good faith.
+      </p>
+
+      <div class="post">
+        <div class="badge">Open a community</div>
+        <div class="faith-grid">
+          <button type="button" class="faith-chip" onclick="openFaith('christian')"><span class="ic">✝️</span> Christian</button>
+          <button type="button" class="faith-chip" onclick="openFaith('jewish')"><span class="ic">✡️</span> Jewish</button>
+          <button type="button" class="faith-chip" onclick="openFaith('muslim')"><span class="ic">☪️</span> Muslim</button>
+          <button type="button" class="faith-chip" onclick="openFaith('hindu')"><span class="ic">🕉</span> Hindu</button>
+          <button type="button" class="faith-chip" onclick="openFaith('buddhist')"><span class="ic">☸️</span> Buddhist</button>
+          <button type="button" class="faith-chip" onclick="openFaith('sikh')"><span class="ic">☬</span> Sikh</button>
+          <button type="button" class="faith-chip" onclick="openFaith('bahai')"><span class="ic">☆</span> Baháʼí</button>
+          <button type="button" class="faith-chip" onclick="openFaith('jain')"><span class="ic">🕉️</span> Jain</button>
+          <button type="button" class="faith-chip" onclick="openFaith('shinto')"><span class="ic">⛩️</span> Shinto</button>
+          <button type="button" class="faith-chip" onclick="openFaith('pagan')"><span class="ic">🌙</span> Pagan / Earth</button>
+          <button type="button" class="faith-chip" onclick="openFaith('spiritual')"><span class="ic">✨</span> Spiritual</button>
+          <button type="button" class="faith-chip" onclick="openFaith('lightworker')"><span class="ic">💫</span> Lightworker</button>
+          <button type="button" class="faith-chip" onclick="openFaith('starseed')"><span class="ic">🌌</span> Starseed</button>
+          <button type="button" class="faith-chip" onclick="openFaith('gnostic')"><span class="ic">📜</span> Gnostic</button>
+          <button type="button" class="faith-chip" onclick="openFaith('meditation')"><span class="ic">🧘</span> Meditation</button>
+          <button type="button" class="faith-chip" onclick="openFaith('interfaith')"><span class="ic">🤝</span> Interfaith</button>
+        </div>
+      </div>
+
+      <div class="post" id="faithDetail" style="display:none">
+        <div class="badge" id="faithDetailBadge">Community</div>
+        <strong id="faithDetailTitle">Community</strong>
+        <p id="faithDetailBody" style="font-size:0.88rem;color:var(--muted);line-height:1.5;margin:0.5rem 0"></p>
+        <button class="primary" onclick="alert('Joined community (prototype)')">Join</button>
+        <button class="secondary" onclick="show('messages')">Message</button>
+        <button class="secondary" onclick="show('live')">Host live</button>
+        <button class="secondary" onclick="show('groups')">All groups</button>
+      </div>
+
+      <div class="post">
+        <div class="badge">Guidelines</div>
+        <p style="font-size:0.84rem;color:var(--muted);line-height:1.5">
+          • Debate ideas; do not attack people<br>
+          • No scams, no “send ERG for blessing” spam<br>
+          • 21+ rules still apply in adult spaces<br>
+          • Plasmanauts HQ remains the activation group for the whole network
+        </p>
+        <button class="secondary" onclick="show('groups')">🧬 Plasmanauts HQ</button>
+      </div>
+    </div>
+
   </main>
 
   <script>
@@ -1892,6 +1963,36 @@
     setInterval(tickSaleClocks, 1000);
     setTimeout(tickSaleClocks, 100);
 
+
+    const FAITH = {
+      christian: { title: 'Christian', badge: '✝️ Christian', body: 'Scripture, prayer, fellowship, and service. Local and global circles welcome.' },
+      jewish: { title: 'Jewish', badge: '✡️ Jewish', body: 'Torah, tradition, culture, and community — across denominations and practice levels.' },
+      muslim: { title: 'Muslim', badge: '☪️ Muslim', body: 'Faith, prayer, learning, and community support. Respect for diverse schools and cultures.' },
+      hindu: { title: 'Hindu', badge: '🕉 Hindu', body: 'Dharma, devotion, philosophy, and practice across traditions and languages.' },
+      buddhist: { title: 'Buddhist', badge: '☸️ Buddhist', body: 'Practice, study, and sangha — from secular mindfulness to traditional paths.' },
+      sikh: { title: 'Sikh', badge: '☬ Sikh', body: 'Seva, equality, and community. Shared learning and support.' },
+      bahai: { title: 'Baháʼí', badge: '☆ Baháʼí', body: 'Unity, education, and service-oriented community spaces.' },
+      jain: { title: 'Jain', badge: 'Jain', body: 'Ahimsa, practice, and philosophical study.' },
+      shinto: { title: 'Shinto', badge: '⛩️ Shinto', body: 'Kami, ritual, and cultural practice spaces.' },
+      pagan: { title: 'Pagan / Earth paths', badge: '🌙 Pagan / Earth', body: 'Nature-based and reconstructionist paths — respectful exchange, no gatekeeping harassment.' },
+      spiritual: { title: 'Spiritual', badge: '✨ Spiritual', body: 'Open spiritual growth, healing circles, and non-denominational exploration.' },
+      lightworker: { title: 'Lightworkers', badge: '💫 Lightworker', body: 'Service, healing intention, and conscious community — grounded and practical.' },
+      starseed: { title: 'Starseeds', badge: '🌌 Starseed', body: 'Cosmic identity, mission talk, and mutual support without superiority claims.' },
+      gnostic: { title: 'Gnostic', badge: '📜 Gnostic', body: 'Inner knowledge traditions, texts, and contemplative discussion.' },
+      meditation: { title: 'Meditation', badge: '🧘 Meditation', body: 'Sit together, share techniques, and keep practice rooms quiet and kind.' },
+      interfaith: { title: 'Interfaith', badge: '🤝 Interfaith', body: 'Dialogue across traditions. Listen first. Build peace and shared projects.' }
+    };
+    function openFaith(key) {
+      const f = FAITH[key];
+      if (!f) return;
+      const box = document.getElementById('faithDetail');
+      document.getElementById('faithDetailBadge').textContent = f.badge;
+      document.getElementById('faithDetailTitle').textContent = f.title;
+      document.getElementById('faithDetailBody').textContent = f.body;
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
   </script>
 
   <!-- Minimal bottom strip: + and Call only -->
@@ -1918,6 +2019,7 @@
         <button type="button" onclick="show('trade');toggleCreate()"><span>📈</span>Trade</button>
         <button type="button" onclick="show('education');toggleCreate()"><span>📚</span>Course</button>
         <button type="button" onclick="show('groups');toggleCreate()"><span>👥</span>Group</button>
+        <button type="button" onclick="show('faith');toggleCreate()"><span>✨</span>Faith</button>
         <button type="button" onclick="show('messages');toggleCreate()"><span>💬</span>Message</button>
         <button type="button" onclick="show('wallet');toggleCreate()"><span>💳</span>Wallet</button>
         <button type="button" onclick="show('ergobate');toggleCreate()"><span>🔥</span>21+</button>
