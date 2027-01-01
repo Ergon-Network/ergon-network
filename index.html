@@ -35,6 +35,11 @@
     .visa { color: #1a1f71; background: #fff !important; } .mc { color: #eb001b; background: #fff !important; } .paypal { color: #003087; background: #fff !important; }
     .ai-bubble { background: rgba(255,140,0,0.1); border-left: 3px solid var(--accent); padding: 0.55rem 0.75rem; border-radius: 8px; margin: 0.45rem 0; font-size: 0.88rem; }
     .wallet-balance { font-size: 1.7rem; color: var(--accent2); font-weight: 700; }
+    .vision-support { background: linear-gradient(145deg, rgba(32,24,14,0.95), rgba(16,16,22,0.95)); border-color: rgba(255,179,71,0.45); text-align: center; }
+    .vision-support h3 { color: var(--accent2); margin: 0 0 0.55rem; }
+    .vision-wallet-label { color: var(--accent2); font-size: 0.7rem; letter-spacing: 0.1em; margin: 1rem 0 0.45rem; }
+    .vision-wallet-address { display: block; background: rgba(0,0,0,0.35); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; color: var(--accent2); font: 0.8rem ui-monospace, monospace; overflow-wrap: anywhere; user-select: all; }
+    .vision-support-note { color: var(--muted); font-size: 0.75rem; margin: 0.7rem 0 0; }
     .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
     .bid { font-size: 1.1rem; color: var(--accent2); }
 
@@ -2059,6 +2064,17 @@
       </div>
       <p style="font-size:0.75rem;color:var(--muted);margin:0 0 0.9rem">Cross-chain donate rails · settlement preference: ErgoScript</p>
 
+      <section class="post vision-support" aria-labelledby="visionSupportTitle">
+        <h3 id="visionSupportTitle">Support the Omnia Nexus Vision</h3>
+        <p style="font-size:0.85rem;color:var(--muted);line-height:1.5;margin:0">
+          Help build an open, connected ecosystem powered by technology, innovation, and community.
+          Support development with a voluntary ERG donation.
+        </p>
+        <div class="vision-wallet-label">ERG MOBILE WALLET ADDRESS</div>
+        <code class="vision-wallet-address" id="ergWallet">9gJ7nCBoRTt7ahTreooGzPcdeEWendn7WDJN22xDvj9KK2jCUQJ</code>
+        <button class="primary" type="button" style="margin-top:0.75rem" onclick="copyErgWallet()">Copy wallet address</button>
+        <p class="vision-support-note" id="copyMessage" aria-live="polite">Donations are voluntary. Verify the address before sending.</p>
+      </section>
 
       <div class="post">
         <div class="badge">Ergo lending (research-backed)</div>
@@ -2694,6 +2710,16 @@
       const nav = document.getElementById('sideNav');
       if (nav && nav.classList.contains('open')) toggleNav();
       window.scrollTo(0, 0);
+    }
+    async function copyErgWallet() {
+      const address = document.getElementById('ergWallet').textContent.trim();
+      const message = document.getElementById('copyMessage');
+      try {
+        await navigator.clipboard.writeText(address);
+        message.textContent = 'Wallet address copied.';
+      } catch (error) {
+        message.textContent = 'Copy unavailable. Please select and copy the wallet address above.';
+      }
     }
     function askAI() {
       const input = document.getElementById('aiInput');
